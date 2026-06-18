@@ -1,0 +1,111 @@
+﻿@model IndexViewModel
+
+@{
+	ViewBag.Title = "Index";
+}
+
+
+
+		<h1>@ViewData["TitleText"]</h1>
+
+		<h2>Список</h2>
+		<ol type="A">
+			@for (int i = 0; i < 5; i++)
+			{
+				<li>элемент @i списка</li>
+			}
+		</ol>
+
+		<hr />
+
+		<h2>Форма</h2>
+
+		<form method="post" action="#">
+
+			<!-- ЧЕК-БОКСЫ -->
+			<div class="row mb-2">
+				<div class="col-md-10 offset-md-2">
+
+					<div class="form-check">
+						<input class="form-check-input" type="checkbox" id="check1" name="cb1">
+						<label class="form-check-label" for="check1">Чек-бокс 1</label>
+					</div>
+
+					<div class="form-check">
+						<input class="form-check-input" type="checkbox" id="check2" name="cb2">
+						<label class="form-check-label" for="check2">Чек-бокс 2</label>
+					</div>
+
+				</div>
+			</div>
+
+			<!-- РАДИО -->
+			<div class="row mb-3">
+				<div class="col-md-10 offset-md-2">
+
+					<div class="form-check form-check-inline">
+						<input class="form-check-input" type="radio" name="radioGroup" id="r1" value="1">
+						<label class="form-check-label" for="r1">радио-1</label>
+					</div>
+
+					<div class="form-check form-check-inline">
+						<input class="form-check-input" type="radio" name="radioGroup" id="r2" value="2">
+						<label class="form-check-label" for="r2">радио-2</label>
+					</div>
+
+					<div class="form-check form-check-inline">
+						<input class="form-check-input" type="radio" name="radioGroup" id="r3" value="3">
+						<label class="form-check-label" for="r3">радио-3</label>
+					</div>
+
+				</div>
+			</div>
+
+			<!-- SELECT -->
+			<div class="row mb-3 align-items-center">
+				<div class="col-md-2">
+					<label class="form-label mb-0">Список</label>
+				</div>
+
+				<div class="col-md-10">
+
+					<select asp-for="SelectedId"
+							asp-items="Model.Items"
+							class="form-select">
+					</select>
+
+				</div>
+			</div>
+
+			<!-- ЛОГИН -->
+			<div class="row mb-3 align-items-center">
+				<div class="col-md-2">
+					<label for="login" class="form-label mb-0">Логин</label>
+				</div>
+
+				<div class="col-md-10">
+					<input type="text" class="form-control" id="login" name="login" placeholder="Введите логин">
+				</div>
+			</div>
+
+			<!-- ПАРОЛЬ -->
+			<div class="row mb-3 align-items-center">
+				<div class="col-md-2">
+					<label for="password" class="form-label mb-0">Пароль</label>
+				</div>
+
+				<div class="col-md-10">
+					<input type="password" class="form-control" id="password" name="password" placeholder="Введите пароль">
+				</div>
+			</div>
+
+			<!-- КНОПКА -->
+			<div class="row mb-5">
+				<div class="col-md-2">
+					<button type="submit" class="btn btn-primary">
+						Отправить
+					</button>
+				</div>
+			</div>
+
+		</form>

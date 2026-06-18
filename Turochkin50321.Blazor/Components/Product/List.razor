@@ -1,0 +1,47 @@
+﻿@implements IDisposable
+@rendermode InteractiveServer
+
+<h3>Выбор покупателей</h3>
+
+
+
+@if(ProductService.Products!=null
+&& ProductService.Products.Count() != 0)
+{
+	<table class="table table-striped">
+		<thead>
+		<th>Название</th>
+		<th></th>
+		</thead>
+		@foreach (var item in ProductService.Products)
+		{
+			<tr>
+				<td>@item.Name</td>
+				<td>
+					<button class="btn btn-outline-dark"
+							@onclick="@(() => OnXRaySelected(item.Id))">
+						Подробно
+					</button>
+				</td>
+			</tr>
+		}
+	</table>
+}
+@code {
+	[CascadingParameter]
+	public IProductService<XRay> ProductService { get; set; }
+	[Parameter]
+	public EventCallback<int> XRaySelected { get; set; }
+	protected override async Task OnInitializedAsync()
+	{
+		ProductService.ListChanged += StateHasChanged;
+	}
+	public async void OnXRaySelected(int id)
+	{
+		await XRaySelected.InvokeAsync(id);
+	}
+	public void Dispose()
+	{
+		ProductService.ListChanged -= StateHasChanged;
+	}
+}

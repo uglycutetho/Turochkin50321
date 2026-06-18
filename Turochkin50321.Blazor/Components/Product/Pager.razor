@@ -1,0 +1,61 @@
+﻿@implements IDisposable
+@rendermode InteractiveServer
+
+<div class="btn-group mt-3" role="group">
+
+    <!-- Previous -->
+    <button type="button"
+            class="btn btn-outline-primary @(PreviousEnabled ? "" : "disabled")"
+            @onclick="@(e => OnPageSelected(ProductService.CurrentPage - 1))">
+        &laquo;
+    </button>
+
+    @for (int i = 1; i <= ProductService.TotalPages; i++)
+    {
+        var temp = i;
+
+        <button type="button"
+                class="btn btn-outline-primary @(IsActive(temp) ? "active" : "")"
+                @onclick="@(e => OnPageSelected(temp))">
+            @temp
+        </button>
+    }
+
+    <!-- Next -->
+    <button type="button"
+            class="btn btn-outline-primary @(NextEnabled ? "" : "disabled")"
+            @onclick="@(e => OnPageSelected(ProductService.CurrentPage + 1))">
+        &raquo;
+    </button>
+
+</div>
+
+@code {
+
+    [CascadingParameter]
+    public IProductService<XRay> ProductService { get; set; }
+
+    protected override void OnInitialized()
+    {
+        ProductService.ListChanged += StateHasChanged;
+    }
+
+    bool PreviousEnabled =>
+        ProductService.CurrentPage > 1;
+
+    bool NextEnabled =>
+        ProductService.CurrentPage < ProductService.TotalPages;
+
+    bool IsActive(int pageNo) =>
+        pageNo == ProductService.CurrentPage;
+
+    async void OnPageSelected(int pageNo)
+    {
+        await ProductService.GetProducts(pageNo);
+    }
+
+    public void Dispose()
+    {
+        ProductService.ListChanged -= StateHasChanged;
+    }
+}

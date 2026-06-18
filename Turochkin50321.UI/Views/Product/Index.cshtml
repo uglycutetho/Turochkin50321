@@ -1,0 +1,86 @@
+﻿@model ListModel<Turochkin50321.Domain.Entities.XRay>
+
+@{
+    ViewData["Title"] = "Index";
+
+    var request = ViewContext.HttpContext.Request;
+    ViewData["returnUrl"] = request.Path + request.QueryString.ToUriComponent();
+
+    var categories = ViewData["categories"] as IEnumerable<Category>;
+
+    string? category = request.Query["category"].ToString();
+}
+
+<h2>Рентгеновские аппараты</h2>
+
+<!-- ФИЛЬТР КАТЕГОРИЙ -->
+<div class="mb-4">
+    <ul class="nav">
+        <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle"
+               data-bs-toggle="dropdown"
+               href="#"
+               role="button"
+               aria-expanded="false">
+                @ViewData["currentCategory"]
+            </a>
+
+            <ul class="dropdown-menu">
+
+                <li>
+                    <a class="dropdown-item"
+                       asp-controller="Product"
+                       asp-action="Index"
+                       asp-route-category="">
+                        Все
+                    </a>
+                </li>
+
+                @if (categories != null)
+                {
+                    foreach (var item in categories)
+                    {
+                        <li>
+                            <a class="dropdown-item"
+                               asp-controller="Product"
+                               asp-action="Index"
+                               asp-route-category="@item.NormalizedName">
+                                @item.Name
+                            </a>
+                        </li>
+                    }
+                }
+
+            </ul>
+
+        </li>
+    </ul>
+</div>
+
+<!-- КАРТОЧКИ -->
+<div class="row">
+
+    @if (Model != null)
+    {
+        foreach (var item in Model.Items)
+        {
+            <partial name="_ListItemPartial" model="@item" />
+        }
+    }
+
+</div>
+
+@if (ViewData["Error"] != null)
+{
+    <h3 class="text-danger">
+        @ViewData["Error"]
+    </h3>
+}
+
+<div class="d-flex justify-content-center">
+    <pager current-page="@Model.CurrentPage"
+           total-pages="@Model.TotalPages"
+           category="@Context.Request.RouteValues["category"]">
+    </pager>
+</div>

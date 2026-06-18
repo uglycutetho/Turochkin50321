@@ -1,0 +1,47 @@
+﻿@model XRay
+@{
+    var returnUrl = ViewData["returnUrl"];
+}
+
+<div class="col-4 p-3">
+
+    <div class="card border-dark h-100">
+
+        <img class="card-img-top"
+             src="@Model.Image"
+             alt="No image available" />
+
+        <div class="card-body">
+
+            <h5 class="card-title">@Model.Name</h5>
+            <p class="card-text">@Model.Description</p>
+
+            <span class="badge bg-secondary">
+                Manufacturer: @Model.Manufacturer
+            </span>
+
+            <div class="mt-2">
+                <span class="badge bg-dark">
+                    Power: @Model.Power
+                </span>
+            </div>
+
+        </div>
+
+        <div class="card-footer text-center">
+
+            <a class="btn btn-outline-primary"
+               asp-controller="Cart"
+               asp-action="Add"
+               asp-route-id="@Model.Id"
+               asp-route-returnUrl="@returnUrl">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+                Add to cart
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

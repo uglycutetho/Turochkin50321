@@ -1,0 +1,17 @@
+﻿@if (XRay != null)
+{
+	<div class="card mt-5" style="width: 18rem;">
+		<img src="@XRay.Image" class="card-img-top" alt="...">
+		<div class="card-body">
+			<h5 class="card-title">@XRay.Name</h5>
+			<p class="card-text">@XRay.Description</p>
+			<h4 class="badge bg-info">@XRay.Power кВт</h4>
+		</div>
+	</div>
+}
+@code {
+	[Parameter]
+	public XRay XRay { get; set; }
+	[Parameter]
+	public EventCallback<XRay> XRayChanged { get; set; }
+}

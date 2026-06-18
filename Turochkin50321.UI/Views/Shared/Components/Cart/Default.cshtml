@@ -1,0 +1,8 @@
+﻿@using Turochkin50321.Domain.Models
+@model Cart
+
+<a asp-controller="Cart" asp-action="Index" class="navbar-text ms-auto">
+    power: @Model.TotalCalories 
+    <i class="fa-solid fa-cart-shopping"></i>
+    (@Model.Count)
+</a>

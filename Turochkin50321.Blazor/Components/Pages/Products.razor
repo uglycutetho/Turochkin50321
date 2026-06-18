@@ -1,0 +1,33 @@
+﻿@page "/products"
+@using Turochkin50321.Blazor.Components.Product
+@rendermode InteractiveServer
+<h3>Products</h3>
+
+<CascadingValue Value="ProductService">
+
+	<List XRaySelected="ShowDetails"/>
+	
+	<Pager />
+
+</CascadingValue>
+
+<XRayDetails XRay="SelectedXRay" />
+
+@code {
+
+	[Inject]
+	IProductService<XRay> ProductService { get; set; }
+
+	public XRay SelectedXRay { get; set; }
+
+	protected override async Task OnInitializedAsync()
+	{
+		await ProductService.GetProducts();
+	}
+
+	void ShowDetails(int id)
+	{
+		SelectedXRay = ProductService.Products.First(d => d.Id == id);
+	}
+
+}
