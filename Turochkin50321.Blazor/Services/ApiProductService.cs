@@ -3,12 +3,12 @@ using Turochkin50321.Domain.Models;
 
 namespace Turochkin50321.Blazor.Services;
 
-public class ApiProductService(HttpClient Http) : IProductService<XRay>
+public class ApiProductService(HttpClient Http) : IProductService<EquipmentModel>
 {
-    List<XRay> _xrays;
+    List<EquipmentModel> _equipmentModels;
     int _currentPage = 1;
     int _totalPages = 1;
-    public IEnumerable<XRay> Products => _xrays;
+    public IEnumerable<EquipmentModel> Products => _equipmentModels;
     public int CurrentPage => _currentPage;
     public int TotalPages => _totalPages;
     public event Action ListChanged;
@@ -31,18 +31,18 @@ public class ApiProductService(HttpClient Http) : IProductService<XRay>
             // получить данные из ответа
             var responseData = await result
                 .Content
-                .ReadFromJsonAsync<ResponseData<ListModel<XRay>>>();
+                .ReadFromJsonAsync<ResponseData<ListModel<EquipmentModel>>>();
             // обновить параметры
             _currentPage = responseData.Data.CurrentPage;
             _totalPages = responseData.Data.TotalPages;
-            _xrays = responseData.Data.Items;
+            _equipmentModels = responseData.Data.Items;
 
             ListChanged?.Invoke();
         }
         // В случае ошибки
         else
         {
-            _xrays = null;
+            _equipmentModels = null;
             _currentPage = 1;
             _totalPages = 1;
         }

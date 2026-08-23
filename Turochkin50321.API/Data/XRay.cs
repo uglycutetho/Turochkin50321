@@ -17,7 +17,7 @@ public class XRay
     public string? Image { get; set; }     // картинка
 
     public int CategoryId { get; set; }    // тип аппарата
-    
+
     //[JsonIgnore]
-    public Category? Category { get; set; }
+    public Turochkin50321.Domain.Entities.Category? Category { get; set; }
 }

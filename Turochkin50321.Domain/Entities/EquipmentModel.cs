@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Turochkin50321.Domain.Entities;
 
-public class XRay
+public class EquipmentModel
 {
     public int Id { get; set; }          // id аппарата
     public string Name { get; set; }     // название модели

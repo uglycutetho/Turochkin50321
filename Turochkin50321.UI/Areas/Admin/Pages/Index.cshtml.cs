@@ -16,7 +16,7 @@ public class IndexModel : PageModel
         _productService = productService;
     }
 
-    public List<XRay> XRays { get; set; } = new();
+    public List<EquipmentModel> XRays { get; set; } = new();
 
     public int CurrentPage { get; set; } = 1;
     public int TotalPages { get; set; } = 1;

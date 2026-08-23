@@ -4,7 +4,7 @@ namespace Turochkin50321.UI.Services;
 
 public class MemoryProductService : IProductService
 {
-    private List<XRay> _xrays;
+    private List<EquipmentModel> _equipmentModels;
     private List<Category> _categories;
     private readonly IConfiguration _config;
     private readonly ICategoryService _categoryService;
@@ -22,9 +22,9 @@ public class MemoryProductService : IProductService
     /// </summary>
     private void SetupData()
     {
-        _xrays = new List<XRay>
+        _equipmentModels = new List<EquipmentModel>
         {
-            new XRay
+            new EquipmentModel
             {
                 Id = 1,
                 Name = "Philips DigitalDiagnost",
@@ -36,7 +36,7 @@ public class MemoryProductService : IProductService
                     .Find(c => c.NormalizedName.Equals("stationary"))!.Id
             },
 
-            new XRay
+            new EquipmentModel
             {
                 Id = 2,
                 Name = "Siemens Multix",
@@ -48,7 +48,7 @@ public class MemoryProductService : IProductService
                     .Find(c => c.NormalizedName.Equals("stationary"))!.Id
             },
 
-            new XRay
+            new EquipmentModel
             {
                 Id = 3,
                 Name = "Mobilett Mira",
@@ -60,7 +60,7 @@ public class MemoryProductService : IProductService
                     .Find(c => c.NormalizedName.Equals("mobile"))!.Id
             },
 
-            new XRay
+            new EquipmentModel
             {
                 Id = 4,
                 Name = "Revolution CT",
@@ -72,7 +72,7 @@ public class MemoryProductService : IProductService
                     .Find(c => c.NormalizedName.Equals("ct"))!.Id
             },
 
-            new XRay
+            new EquipmentModel
             {
                 Id = 5,
                 Name = "Shimadzu MobileDaRt Evolution",
@@ -84,7 +84,7 @@ public class MemoryProductService : IProductService
                     .Find(c => c.NormalizedName.Equals("mobile"))!.Id
             },
 
-            new XRay
+            new EquipmentModel
             {
                 Id = 6,
                 Name = "Siemens Ysio Max",
@@ -96,7 +96,7 @@ public class MemoryProductService : IProductService
                     .Find(c => c.NormalizedName.Equals("stationary"))!.Id
             },
 
-            new XRay
+            new EquipmentModel
             {
                 Id = 7,
                 Name = "Canon Aquilion PRIME SP",
@@ -108,7 +108,7 @@ public class MemoryProductService : IProductService
                     .Find(c => c.NormalizedName.Equals("ct"))!.Id
             },
 
-            new XRay
+            new EquipmentModel
             {
                 Id = 8,
                 Name = "Hologic Selenia Dimensions",
@@ -120,7 +120,7 @@ public class MemoryProductService : IProductService
                     .Find(c => c.NormalizedName.Equals("mm"))!.Id
             },
 
-            new XRay
+            new EquipmentModel
             {
                 Id = 9,
                 Name = "Siemens Mammomat Inspiration",
@@ -132,7 +132,7 @@ public class MemoryProductService : IProductService
                     .Find(c => c.NormalizedName.Equals("mm"))!.Id
             },
 
-            new XRay
+            new EquipmentModel
             {
                 Id = 10,
                 Name = "Planmeca ProMax 3D",
@@ -144,7 +144,7 @@ public class MemoryProductService : IProductService
                     .Find(c => c.NormalizedName.Equals("dental"))!.Id
             },
 
-            new XRay
+            new EquipmentModel
             {
                 Id = 11,
                 Name = "Carestream CS 8100",
@@ -159,11 +159,11 @@ public class MemoryProductService : IProductService
         };
     }
 
-    public Task<ResponseData<ListModel<XRay>>> GetProductListAsync(
+    public Task<ResponseData<ListModel<EquipmentModel>>> GetProductListAsync(
         string? categoryNormalizedName,
         int pageNo = 1)
     {
-        ResponseData<ListModel<XRay>> result = new();
+        ResponseData<ListModel<EquipmentModel>> result = new();
 
         int? categoryId = null;
 
@@ -172,7 +172,7 @@ public class MemoryProductService : IProductService
                 .Find(c => c.NormalizedName.Equals(categoryNormalizedName))
                 ?.Id;
 
-        var data = _xrays
+        var data = _equipmentModels
             .Where(d => categoryId == null || d.CategoryId == categoryId)
             .ToList();
 
@@ -181,7 +181,7 @@ public class MemoryProductService : IProductService
         int totalPages =
             (int)Math.Ceiling(data.Count / (double)pageSize);
 
-        var listData = new ListModel<XRay>()
+        var listData = new ListModel<EquipmentModel>()
         {
             Items = data
                 .Skip((pageNo - 1) * pageSize)
@@ -203,11 +203,11 @@ public class MemoryProductService : IProductService
         return Task.FromResult(result);
     }
 
-    public Task<ResponseData<XRay>> GetProductByIdAsync(int id)
+    public Task<ResponseData<EquipmentModel>> GetProductByIdAsync(int id)
     {
-        var item = _xrays.FirstOrDefault(x => x.Id == id);
+        var item = _equipmentModels.FirstOrDefault(x => x.Id == id);
 
-        return Task.FromResult(new ResponseData<XRay>
+        return Task.FromResult(new ResponseData<EquipmentModel>
         {
             Data = item
         });
@@ -215,28 +215,28 @@ public class MemoryProductService : IProductService
 
     public Task DeleteProductAsync(int id)
     {
-        var item = _xrays.FirstOrDefault(x => x.Id == id);
+        var item = _equipmentModels.FirstOrDefault(x => x.Id == id);
 
         if (item != null)
-            _xrays.Remove(item);
+            _equipmentModels.Remove(item);
 
         return Task.CompletedTask;
     }
 
-    public Task<ResponseData<XRay>> CreateProductAsync(XRay product, IFormFile? formFile)
+    public Task<ResponseData<EquipmentModel>> CreateProductAsync(EquipmentModel product, IFormFile? formFile)
     {
-        product.Id = _xrays.Max(x => x.Id) + 1;
-        _xrays.Add(product);
+        product.Id = _equipmentModels.Max(x => x.Id) + 1;
+        _equipmentModels.Add(product);
 
-        return Task.FromResult(new ResponseData<XRay>
+        return Task.FromResult(new ResponseData<EquipmentModel>
         {
             Data = product
         });
     }
 
-    public Task UpdateProductAsync(int id, XRay product, IFormFile? formFile)
+    public Task UpdateProductAsync(int id, EquipmentModel product, IFormFile? formFile)
     {
-        var item = _xrays.FirstOrDefault(x => x.Id == id);
+        var item = _equipmentModels.FirstOrDefault(x => x.Id == id);
 
         if (item != null)
         {

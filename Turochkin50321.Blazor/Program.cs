@@ -9,7 +9,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 builder.Services
-    .AddHttpClient<IProductService<XRay>, ApiProductService>(c =>
+    .AddHttpClient<IProductService<EquipmentModel>, ApiProductService>(c =>
     c.BaseAddress = new Uri("https://localhost:7002/api/xrays"));
 
 var app = builder.Build();

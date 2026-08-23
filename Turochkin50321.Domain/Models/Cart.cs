@@ -11,17 +11,17 @@ namespace Turochkin50321.Domain.Models
     {
         public Dictionary<int, CartItem> CartItems { get; set; } = new();
 
-        public void AddToCart(XRay xray)
+        public void AddToCart(EquipmentModel equipmentModel)
         {
-            if (CartItems.ContainsKey(xray.Id))
+            if (CartItems.ContainsKey(equipmentModel.Id))
             {
-                CartItems[xray.Id].Qty++;
+                CartItems[equipmentModel.Id].Qty++;
             }
             else
             {
-                CartItems.Add(xray.Id, new CartItem
+                CartItems.Add(equipmentModel.Id, new CartItem
                 {
-                    Item = xray,
+                    Item = equipmentModel,
                     Qty = 1
                 });
             }

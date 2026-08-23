@@ -5,7 +5,7 @@ namespace Turochkin50321.UI.Services
 {
     public class ApiProductService(HttpClient http) : IProductService
     {
-        public async Task<ResponseData<XRay>> CreateProductAsync(XRay product, IFormFile?
+        public async Task<ResponseData<EquipmentModel>> CreateProductAsync(EquipmentModel product, IFormFile?
  formFile)
         {
             var serializerOptions = new JsonSerializerOptions()
@@ -13,7 +13,7 @@ namespace Turochkin50321.UI.Services
                 PropertyNamingPolicy = JsonNamingPolicy.CamelCase
             };
             // Подготовить объект, возвращаемый методом
-            var responseData = new ResponseData<XRay>();
+            var responseData = new ResponseData<EquipmentModel>();
             // Послать запрос к API для сохранения объекта
             var response = await http.PostAsJsonAsync(http.BaseAddress,
             product);
@@ -27,12 +27,15 @@ namespace Turochkin50321.UI.Services
             if (formFile != null)
             {
                 // получить созданный объект из ответа Api-сервиса
-                var dish = await response.Content.ReadFromJsonAsync<XRay>();
+                var equipmentModel =
+                    await response.Content.ReadFromJsonAsync<EquipmentModel>();
                 // создать объект запроса
                 var request = new HttpRequestMessage
                 {
                     Method = HttpMethod.Post,
-                    RequestUri = new Uri($"{http.BaseAddress.AbsoluteUri}/{dish.Id}")
+                    RequestUri = new Uri(
+                        $"{http.BaseAddress.AbsoluteUri}/{equipmentModel.Id}"
+                    )
                 };
                 // Создать контент типа multipart form-data
                 var content = new MultipartFormDataContent();
@@ -70,21 +73,21 @@ namespace Turochkin50321.UI.Services
         }
 
 
-        public async Task<ResponseData<XRay>> GetProductByIdAsync(int id)
+        public async Task<ResponseData<EquipmentModel>> GetProductByIdAsync(int id)
         {
             var response = await http.GetAsync($"{http.BaseAddress}/{id}");
 
             if (response.IsSuccessStatusCode)
-                return await response.Content.ReadFromJsonAsync<ResponseData<XRay>>();
+                return await response.Content.ReadFromJsonAsync<ResponseData<EquipmentModel>>();
 
-            return new ResponseData<XRay>
+            return new ResponseData<EquipmentModel>
             {
                 Success = false,
                 ErrorMessage = "Ошибка получения товара"
             };
         }
 
-        public async Task<ResponseData<ListModel<XRay>>>
+        public async Task<ResponseData<ListModel<EquipmentModel>>>
             GetProductListAsync(string? categoryNormalizedName, int pageNo = 1)
         {
             var uri = http.BaseAddress;
@@ -104,10 +107,10 @@ namespace Turochkin50321.UI.Services
 
             if (result.IsSuccessStatusCode)
             {
-                return await result.Content.ReadFromJsonAsync<ResponseData<ListModel<XRay>>>();
+                return await result.Content.ReadFromJsonAsync<ResponseData<ListModel<EquipmentModel>>>();
             }
 
-            var response = new ResponseData<ListModel<XRay>>
+            var response = new ResponseData<ListModel<EquipmentModel>>
             {
                 Success = false,
                 ErrorMessage = "Ошибка чтения API"
@@ -116,7 +119,7 @@ namespace Turochkin50321.UI.Services
             return response;
         }
 
-        public async Task UpdateProductAsync(int id, XRay product, IFormFile? formFile)
+        public async Task UpdateProductAsync(int id, EquipmentModel product, IFormFile? formFile)
         {
             var response = await http.PutAsJsonAsync($"{http.BaseAddress}/{id}", product);
         }

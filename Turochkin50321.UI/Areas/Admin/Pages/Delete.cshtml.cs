@@ -8,7 +8,7 @@ namespace Turochkin50321.UI.Areas.Admin.Pages
     public class DeleteModel(IProductService productService) : PageModel
     {
         [BindProperty]
-        public XRay XRay { get; set; } = default!;
+        public EquipmentModel XRay { get; set; } = default!;
 
 
 

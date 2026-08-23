@@ -10,8 +10,10 @@ public class AppDbContext : DbContext
 
     }
 
-    public DbSet<Category> Categories { get; set; }
+    public DbSet<Turochkin50321.Domain.Entities.Category> Categories { get; set; }
 
     public DbSet<XRay> XRays { get; set; }
+
+    public DbSet<Turochkin50321.Domain.Entities.Manufacturer> Manufacturers { get; set; }
 
 }

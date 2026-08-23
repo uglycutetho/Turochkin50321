@@ -3,11 +3,14 @@ using Microsoft.EntityFrameworkCore;
 using Turochkin50321.API.Data;
 using Turochkin50321.Domain.Models;
 
+using DomainCategory = Turochkin50321.Domain.Entities.Category;
+
 [Route("api/[controller]")]
 [ApiController]
 public class CategoriesController : ControllerBase
 {
     private readonly AppDbContext _context;
+
     public CategoriesController(AppDbContext context)
     {
         _context = context;
@@ -15,9 +18,9 @@ public class CategoriesController : ControllerBase
 
     // GET: api/Category
     [HttpGet]
-    public async Task<ActionResult<ResponseData<IEnumerable<Category>>>> GetCategory()
+    public async Task<ActionResult<ResponseData<IEnumerable<DomainCategory>>>> GetCategory()
     {
-        var response = new ResponseData<IEnumerable<Category>>
+        var response = new ResponseData<IEnumerable<DomainCategory>>
         {
             Data = await _context.Categories.ToListAsync()
         };
@@ -27,7 +30,7 @@ public class CategoriesController : ControllerBase
 
     // GET: api/Category/5
     [HttpGet("{id}")]
-    public async Task<ActionResult<Category>> GetCategory(int id)
+    public async Task<ActionResult<DomainCategory>> GetCategory(int id)
     {
         var category = await _context.Categories.FindAsync(id);
 
@@ -40,9 +43,8 @@ public class CategoriesController : ControllerBase
     }
 
     // PUT: api/Category/5
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
-    public async Task<IActionResult> PutCategory(int? id, Category category)
+    public async Task<IActionResult> PutCategory(int? id, DomainCategory category)
     {
         if (id != category.Id)
         {
@@ -71,14 +73,17 @@ public class CategoriesController : ControllerBase
     }
 
     // POST: api/Category
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<Category>> PostCategory(Category category)
+    public async Task<ActionResult<DomainCategory>> PostCategory(DomainCategory category)
     {
         _context.Categories.Add(category);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetCategory", new { id = category.Id }, category);
+        return CreatedAtAction(
+            "GetCategory",
+            new { id = category.Id },
+            category
+        );
     }
 
     // DELETE: api/Category/5
@@ -86,6 +91,7 @@ public class CategoriesController : ControllerBase
     public async Task<IActionResult> DeleteCategory(int? id)
     {
         var category = await _context.Categories.FindAsync(id);
+
         if (category == null)
         {
             return NotFound();

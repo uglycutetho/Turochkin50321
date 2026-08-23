@@ -16,9 +16,9 @@
 @code {
 
 	[Inject]
-	IProductService<XRay> ProductService { get; set; }
+	IProductService<EquipmentModel> ProductService { get; set; }
 
-	public XRay SelectedXRay { get; set; }
+	public EquipmentModel SelectedXRay { get; set; }
 
 	protected override async Task OnInitializedAsync()
 	{

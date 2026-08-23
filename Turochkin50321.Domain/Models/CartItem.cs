@@ -9,7 +9,7 @@ namespace Turochkin50321.Domain.Models
 {
     public class CartItem
     {
-        public XRay Item { get; set; }
+        public EquipmentModel Item { get; set; }
         public int Qty { get; set; }
     }
 }

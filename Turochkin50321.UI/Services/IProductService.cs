@@ -8,14 +8,14 @@ public interface IProductService
     /// <param name="categoryNormalizedName">нормализованное имя категории для фильтрации</param>
 /// <param name="pageNo">номер страницы списка</param>
 /// <returns></returns>
-public Task<ResponseData<ListModel<XRay>>> GetProductListAsync(string?
+public Task<ResponseData<ListModel<EquipmentModel>>> GetProductListAsync(string?
 categoryNormalizedName, int pageNo = 1);
     /// <summary>
     /// Поиск объекта по Id
     /// </summary>
     /// <param name="id">Идентификатор объекта</param>
     /// <returns>Найденный объект или null, если объект не найден</returns>
-    public Task<ResponseData<XRay>> GetProductByIdAsync(int id);
+    public Task<ResponseData<EquipmentModel>> GetProductByIdAsync(int id);
     /// <summary>
     /// Обновление объекта
     /// </summary>
@@ -23,7 +23,7 @@ categoryNormalizedName, int pageNo = 1);
     /// <param name="product">объект с новыми параметрами</param>
     /// <param name="formFile">Файл изображения</param>
     /// <returns></returns>
-    public Task UpdateProductAsync(int id, XRay product, IFormFile? formFile);
+    public Task UpdateProductAsync(int id, EquipmentModel product, IFormFile? formFile);
     /// <summary>
     /// Удаление объекта
     /// </summary>
@@ -36,6 +36,6 @@ categoryNormalizedName, int pageNo = 1);
     /// <param name="product">Новый объект</param>
     /// <param name="formFile">Файл изображения</param>
     /// <returns>Созданный объект</returns>
-    public Task<ResponseData<XRay>> CreateProductAsync(XRay product, IFormFile?
+    public Task<ResponseData<EquipmentModel>> CreateProductAsync(EquipmentModel product, IFormFile?
     formFile);
 }

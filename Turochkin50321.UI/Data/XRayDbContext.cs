@@ -6,7 +6,7 @@ namespace Turochkin50321.UI.Data
     {
         public DbSet<Category> Categories { get; set; }
 
-        public DbSet<XRay> XRays { get; set; }
+        public DbSet<EquipmentModel> XRays { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

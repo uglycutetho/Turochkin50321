@@ -29,7 +29,7 @@
 }
 @code {
 	[CascadingParameter]
-	public IProductService<XRay> ProductService { get; set; }
+	public IProductService<EquipmentModel> ProductService { get; set; }
 	[Parameter]
 	public EventCallback<int> XRaySelected { get; set; }
 	protected override async Task OnInitializedAsync()

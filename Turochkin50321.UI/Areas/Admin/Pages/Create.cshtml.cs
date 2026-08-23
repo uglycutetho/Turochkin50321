@@ -21,7 +21,7 @@ public class CreateModel(
     }
 
     [BindProperty]
-    public XRay XRay { get; set; } = default!;
+    public EquipmentModel XRay { get; set; } = default!;
 
     [BindProperty]
     public IFormFile? ImageFile { get; set; }

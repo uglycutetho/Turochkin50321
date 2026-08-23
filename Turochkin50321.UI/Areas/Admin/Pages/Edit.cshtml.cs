@@ -19,7 +19,7 @@ namespace Turochkin50321.UI.Areas.Admin.Pages
         }
 
         [BindProperty]
-        public XRay XRay { get; set; } = default!;
+        public EquipmentModel XRay { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
