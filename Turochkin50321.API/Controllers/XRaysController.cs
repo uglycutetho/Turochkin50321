@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Turochkin50321.API.Data;
 using Turochkin50321.Domain.Models;
+using Turochkin50321.Domain.Entities;
 
 
 
@@ -18,14 +19,14 @@ public class XRaysController : ControllerBase
         _env = env;
     }
 
-    // GET: api/XRay
+    // GET: api/XRays
     [HttpGet]
-    public async Task<ActionResult<ResponseData<ListModel<XRay>>>> GetXRay(
+    public async Task<ActionResult<ResponseData<ListModel<EquipmentModel>>>> GetXRay(
         string? category,
         int pageNo = 1,
         int pageSize = 3)
     {
-        var result = new ResponseData<ListModel<XRay>>();
+        var result = new ResponseData<ListModel<EquipmentModel>>();
 
         var data = _context.XRays
             .Include(x => x.Category)
@@ -38,7 +39,7 @@ public class XRaysController : ControllerBase
         if (pageNo > totalPages)
             pageNo = totalPages;
 
-        var listData = new ListModel<XRay>()
+        var listData = new ListModel<EquipmentModel>()
         {
             Items = await data
                 .Skip((pageNo - 1) * pageSize)
@@ -63,7 +64,7 @@ public class XRaysController : ControllerBase
 
     // GET: api/XRay/5
     [HttpGet("{id}")]
-    public async Task<ActionResult<ResponseData<XRay>>> GetXRay(int id)
+    public async Task<ActionResult<ResponseData<EquipmentModel>>> GetXRay(int id)
     {
         var xray = await _context.XRays
             .Include(x => x.Category)
@@ -71,14 +72,14 @@ public class XRaysController : ControllerBase
 
         if (xray == null)
         {
-            return new ResponseData<XRay>
+            return new ResponseData<EquipmentModel>
             {
                 Success = false,
                 ErrorMessage = "Не найден"
             };
         }
 
-        return new ResponseData<XRay>
+        return new ResponseData<EquipmentModel>
         {
             Data = xray,
             Success = true
@@ -88,7 +89,7 @@ public class XRaysController : ControllerBase
     // PUT: api/XRay/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
-    public async Task<IActionResult> PutXRay(int? id, XRay xray)
+    public async Task<IActionResult> PutXRay(int? id, EquipmentModel xray)
     {
         if (id != xray.Id)
         {
@@ -119,7 +120,7 @@ public class XRaysController : ControllerBase
     // POST: api/XRay
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<XRay>> PostXRay(XRay xray)
+    public async Task<ActionResult<EquipmentModel>> PostXRay(EquipmentModel xray)
     {
         _context.XRays.Add(xray);
         await _context.SaveChangesAsync();
