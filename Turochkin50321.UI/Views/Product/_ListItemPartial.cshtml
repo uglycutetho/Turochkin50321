@@ -1,4 +1,5 @@
 ﻿@model EquipmentModel
+
 @{
     var returnUrl = ViewData["returnUrl"];
 }
@@ -9,20 +10,23 @@
 
         <img class="card-img-top"
              src="@Model.Image"
-             alt="No image available" />
+             alt="Изображение оборудования" />
 
         <div class="card-body">
 
             <h5 class="card-title">@Model.Name</h5>
-            <p class="card-text">@Model.Description</p>
+
+            <p class="card-text">
+                @Model.Description
+            </p>
 
             <span class="badge bg-secondary">
-                Manufacturer: @Model.Manufacturer
+                Производитель: @(Model.ManufacturerEntity?.Name ?? "Не указан")
             </span>
 
             <div class="mt-2">
                 <span class="badge bg-dark">
-                    Power: @Model.Power
+                    Мощность: @Model.Power кВт
                 </span>
             </div>
 
@@ -37,7 +41,7 @@
                asp-route-returnUrl="@returnUrl">
 
                 <i class="fa-solid fa-cart-shopping"></i>
-                Add to cart
+                Добавить в корзину
             </a>
 
         </div>

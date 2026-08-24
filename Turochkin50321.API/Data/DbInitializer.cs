@@ -163,7 +163,7 @@
 //                        .Find(c => c.NormalizedName.Equals("dental"))!.Id
 //                }
 
-                
+
 //            };
 
 //            await db.XRays.AddRangeAsync(xrays);
@@ -171,3 +171,183 @@
 //        }
 //    }
 //}
+
+using Microsoft.EntityFrameworkCore;
+using Turochkin50321.Domain.Entities;
+
+namespace Turochkin50321.API.Data;
+
+public static class DbInitializer
+{
+    public static async Task SetupData(WebApplication app)
+    {
+        using var scope = app.Services.CreateScope();
+
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        var manufacturers = new List<Manufacturer>
+        {
+            new Manufacturer
+            {
+                Name = "Siemens Healthineers",
+                Country = "Germany",
+                Website = "https://www.siemens-healthineers.com",
+                ContactInfo = "Siemens Healthineers AG, Siemensstr. 3, 91301 Forchheim, Germany"
+            },
+
+            new Manufacturer
+            {
+                Name = "Philips",
+                Country = "Netherlands",
+                Website = "https://www.philips.com/healthcare",
+                ContactInfo = "Поддержка медицинского оборудования Philips Healthcare"
+            },
+
+            new Manufacturer
+            {
+                Name = "GE Healthcare",
+                Country = "USA",
+                Website = "https://www.gehealthcare.com",
+                ContactInfo = "Служба поддержки медицинского оборудования GE HealthCare"
+            },
+
+            new Manufacturer
+            {
+                Name = "Shimadzu",
+                Country = "Japan",
+                Website = "https://www.shimadzu.com",
+                ContactInfo = "Shimadzu Medical Systems — отдел продаж и сервисного обслуживания"
+            },
+
+            new Manufacturer
+            {
+                Name = "Canon Medical",
+                Country = "Japan",
+                Website = "https://global.medical.canon",
+                ContactInfo = "Canon Medical Systems — продажи и сервис медицинского оборудования"
+            },
+
+            new Manufacturer
+            {
+                Name = "Hologic",
+                Country = "USA",
+                Website = "https://www.hologic.com",
+                ContactInfo = "Hologic — поддержка и сервис медицинского оборудования"
+            },
+
+            new Manufacturer
+            {
+                Name = "Planmeca",
+                Country = "Finland",
+                Website = "https://www.planmeca.com",
+                ContactInfo = "Planmeca — продажи, техническая поддержка и сервис"
+            },
+
+            new Manufacturer
+            {
+                Name = "Carestream",
+                Country = "USA",
+                Website = "https://www.carestream.com",
+                ContactInfo = "Carestream — медицинские и стоматологические системы визуализации"
+            }
+        };
+
+        var existingManufacturers =
+            await db.Manufacturers.ToListAsync();
+
+        foreach (var manufacturer in manufacturers)
+        {
+            var existing = existingManufacturers
+                .FirstOrDefault(m => m.Name == manufacturer.Name);
+
+            if (existing == null)
+            {
+                await db.Manufacturers.AddAsync(manufacturer);
+            }
+            else
+            {
+                existing.Country = manufacturer.Country;
+                existing.Website = manufacturer.Website;
+                existing.ContactInfo = manufacturer.ContactInfo;
+            }
+        }
+
+        await db.SaveChangesAsync();
+
+
+
+        var equipmentStatuses = new List<EquipmentStatus>
+{
+    new EquipmentStatus
+    {
+        Name = "На складе",
+        Description = "Оборудование поступило и находится на складе",
+        IsActive = true
+    },
+
+    new EquipmentStatus
+    {
+        Name = "Поставлено",
+        Description = "Оборудование передано медицинской организации",
+        IsActive = true
+    },
+
+    new EquipmentStatus
+    {
+        Name = "В эксплуатации",
+        Description = "Оборудование введено в эксплуатацию и используется по назначению",
+        IsActive = true
+    },
+
+    new EquipmentStatus
+    {
+        Name = "На техническом обслуживании",
+        Description = "Оборудование проходит плановое или внеплановое техническое обслуживание",
+        IsActive = true
+    },
+
+    new EquipmentStatus
+    {
+        Name = "В ремонте",
+        Description = "Оборудование временно выведено из эксплуатации для проведения ремонтных работ",
+        IsActive = true
+    },
+
+    new EquipmentStatus
+    {
+        Name = "Выведено из эксплуатации",
+        Description = "Эксплуатация оборудования прекращена",
+        IsActive = true
+    },
+
+    new EquipmentStatus
+    {
+        Name = "Списано",
+        Description = "Оборудование окончательно списано и больше не используется",
+        IsActive = true
+    }
+};
+
+        var existingStatuses =
+            await db.EquipmentStatuses.ToListAsync();
+
+        foreach (var status in equipmentStatuses)
+        {
+            var existing = existingStatuses
+                .FirstOrDefault(s => s.Name == status.Name);
+
+            if (existing == null)
+            {
+                await db.EquipmentStatuses.AddAsync(status);
+            }
+            else
+            {
+                existing.Description = status.Description;
+                existing.IsActive = status.IsActive;
+            }
+        }
+
+        await db.SaveChangesAsync();
+
+    }
+}

@@ -1,0 +1,101 @@
+﻿@page
+@model Turochkin50321.UI.Areas.Admin.Pages.Equipment.IndexModel
+
+@{
+    ViewData["Title"] = "Реестр оборудования";
+}
+
+<h1 class="mb-3">Реестр оборудования</h1>
+
+<p>
+    <a asp-page="./Create" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i>
+        Добавить аппарат
+    </a>
+</p>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @Model.ErrorMessage
+    </div>
+}
+else if (!Model.Equipments.Any())
+{
+    <div class="alert alert-info">
+        Зарегистрированные аппараты отсутствуют.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Инвентарный номер</th>
+                <th>Серийный номер</th>
+                <th>Модель</th>
+                <th>Производитель</th>
+                <th>Категория</th>
+                <th>Статус</th>
+                <th>Местонахождение</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.Equipments)
+            {
+                <tr>
+                    <td>
+                        <strong>@item.InventoryNumber</strong>
+                    </td>
+
+                    <td>@item.SerialNumber</td>
+
+                    <td>
+                        @item.EquipmentModel?.Name
+                    </td>
+
+                    <td>
+                        @item.EquipmentModel?.ManufacturerEntity?.Name
+                    </td>
+
+                    <td>
+                        @item.EquipmentModel?.Category?.Name
+                    </td>
+
+                    <td>
+                        @item.EquipmentStatus?.Name
+                    </td>
+
+                    <td>
+                        @(item.Location ?? "Не указано")
+                    </td>
+
+                    <td class="text-nowrap">
+                        <a asp-page="./Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-success btn-sm">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Изменить
+                        </a>
+
+                        <a asp-page="./Details"
+                           asp-route-id="@item.Id"
+                           class="btn btn-info btn-sm">
+                            <i class="fa-solid fa-info"></i>
+                            Подробнее
+                        </a>
+
+                        <a asp-page="./Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger btn-sm">
+                            <i class="fa-regular fa-trash-can"></i>
+                            Удалить
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -119,6 +119,32 @@ namespace Turochkin50321.UI.Services
             return response;
         }
 
+        public async Task<ResponseData<IEnumerable<EquipmentModel>>> GetAllProductsAsync()
+        {
+            var url =
+                $"{http.BaseAddress!.ToString().TrimEnd('/')}/all";
+
+            var response = await http.GetAsync(url);
+
+            if (response.IsSuccessStatusCode)
+            {
+                var models = await response.Content
+                    .ReadFromJsonAsync<IEnumerable<EquipmentModel>>();
+
+                return new ResponseData<IEnumerable<EquipmentModel>>
+                {
+                    Data = models ?? new List<EquipmentModel>(),
+                    Success = true
+                };
+            }
+
+            return new ResponseData<IEnumerable<EquipmentModel>>
+            {
+                Success = false,
+                ErrorMessage = "Ошибка получения списка моделей оборудования"
+            };
+        }
+
         public async Task UpdateProductAsync(int id, EquipmentModel product, IFormFile? formFile)
         {
             var response = await http.PutAsJsonAsync($"{http.BaseAddress}/{id}", product);

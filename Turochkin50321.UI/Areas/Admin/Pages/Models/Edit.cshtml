@@ -1,0 +1,105 @@
+﻿@page
+@model Turochkin50321.UI.Areas.Admin.Pages.Models.EditModel
+
+@{
+    ViewData["Title"] = "Редактирование модели оборудования";
+}
+
+<h1>Редактирование модели оборудования</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="XRay.Id" />
+
+            <div class="mb-3">
+                <label asp-for="XRay.Name" class="form-label">Название</label>
+                <input asp-for="XRay.Name" class="form-control" />
+                <span asp-validation-for="XRay.Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="XRay.Description" class="form-label">Описание</label>
+                <input asp-for="XRay.Description" class="form-control" />
+                <span asp-validation-for="XRay.Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Производитель</label>
+
+                <select id="XRay_ManufacturerId"
+                        name="XRay.ManufacturerId"
+                        class="form-select">
+
+                    <option value="">Выберите производителя</option>
+
+                    @foreach (var manufacturer in Model.Manufacturers)
+                    {
+                        if (manufacturer.Id == Model.XRay.ManufacturerId)
+                        {
+                            <option value="@manufacturer.Id" selected="selected">
+                                @manufacturer.Name
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@manufacturer.Id">
+                                @manufacturer.Name
+                            </option>
+                        }
+                    }
+                </select>
+
+                <span asp-validation-for="XRay.ManufacturerId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="XRay.Power" class="form-label">Мощность, кВт</label>
+                <input asp-for="XRay.Power" class="form-control" />
+                <span asp-validation-for="XRay.Power" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="XRay.Image" class="form-label">Изображение</label>
+                <input asp-for="XRay.Image" class="form-control" />
+                <span asp-validation-for="XRay.Image" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="XRay.CategoryId" class="form-label">Категория</label>
+
+                <select asp-for="XRay.CategoryId"
+                    class="form-select"
+                    asp-items="Model.Categories">
+                    <option value="">Выберите категорию</option>
+                </select>
+
+                <span asp-validation-for="XRay.CategoryId"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Сохранить
+            </button>
+
+            <a asp-page="./Index" class="btn btn-secondary ms-2">
+                Назад
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

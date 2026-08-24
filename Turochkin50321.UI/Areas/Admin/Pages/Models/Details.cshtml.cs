@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Turochkin50321.Domain.Entities;
 using Turochkin50321.UI.Services;
 
-namespace Turochkin50321.UI.Areas.Admin.Pages
+namespace Turochkin50321.UI.Areas.Admin.Pages.Models
 {
     public class DetailsModel : PageModel
     {

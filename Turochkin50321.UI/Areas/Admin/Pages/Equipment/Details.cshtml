@@ -1,0 +1,320 @@
+﻿@page
+@model Turochkin50321.UI.Areas.Admin.Pages.Equipment.DetailsModel
+
+@{
+    ViewData["Title"] = "Карточка оборудования";
+}
+
+<div class="container py-4">
+
+    <!-- Заголовок -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="mb-1">Карточка оборудования</h1>
+
+            <div class="text-muted">
+                @Model.Equipment.InventoryNumber
+            </div>
+        </div>
+
+        <div>
+            <a asp-page="./Edit"
+               asp-route-id="@Model.Equipment.Id"
+               class="btn btn-primary">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+                Редактировать
+
+            </a>
+
+            <a asp-page="./Index"
+               class="btn btn-secondary ms-2">
+
+                <i class="fa-solid fa-arrow-left"></i>
+                Назад к реестру
+
+            </a>
+        </div>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Изображение и модель -->
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm h-100">
+
+                @if (!string.IsNullOrEmpty(Model.Equipment.EquipmentModel?.Image))
+                {
+                    <img src="@Model.Equipment.EquipmentModel.Image"
+                         class="card-img-top"
+                         style="max-height:320px; object-fit:contain;"
+                         alt="Изображение оборудования" />
+                }
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        @(Model.Equipment.EquipmentModel?.Name
+                                                ?? "Модель не указана")
+                    </h4>
+
+                    <p class="card-text text-muted">
+                        @Model.Equipment.EquipmentModel?.Description
+                    </p>
+
+                    <hr />
+
+                    <div class="mb-2">
+                        <strong>Производитель:</strong><br />
+                        @(Model.Equipment.EquipmentModel?
+                                                .ManufacturerEntity?.Name
+                                                ?? "Не указан")
+                    </div>
+
+                    <div class="mb-2">
+                        <strong>Категория:</strong><br />
+                        @(Model.Equipment.EquipmentModel?
+                                                .Category?.Name
+                                                ?? "Не указана")
+                    </div>
+
+                    <div>
+                        <strong>Мощность:</strong><br />
+                        @Model.Equipment.EquipmentModel?.Power кВт
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Основная информация -->
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        Основные сведения
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <div class="text-muted">
+                                Инвентарный номер
+                            </div>
+
+                            <strong>
+                                @Model.Equipment.InventoryNumber
+                            </strong>
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+                            <div class="text-muted">
+                                Серийный номер
+                            </div>
+
+                            <strong>
+                                @Model.Equipment.SerialNumber
+                            </strong>
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+                            <div class="text-muted">
+                                Текущий статус
+                            </div>
+
+                            @if (Model.Equipment.EquipmentStatus != null)
+                            {
+                                var isDecommissioned =
+                                Model.Equipment.EquipmentStatus.Name == "Списано";
+
+                                <span class="badge @(isDecommissioned
+                                                                  ? "bg-primary"
+                                                                  : "bg-success") fs-6">
+                                @Model.Equipment.EquipmentStatus.Name
+                            </span>
+                                                        }
+                            else
+                            {
+                                <span class="badge bg-secondary fs-6">
+                                    Не указан
+                                </span>
+                            }
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+                            <div class="text-muted">
+                                Местонахождение
+                            </div>
+
+                            <strong>
+                                @(Model.Equipment.Location
+                                                                ?? "Не указано")
+                            </strong>
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+                            <div class="text-muted">
+                                Дата поставки
+                            </div>
+
+                            <strong>
+                                @(Model.Equipment.DeliveryDate?
+                                                                .ToString("dd.MM.yyyy")
+                                                                ?? "Не указана")
+                            </strong>
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+                            <div class="text-muted">
+                                Дата ввода в эксплуатацию
+                            </div>
+
+                            <strong>
+                                @(Model.Equipment.CommissioningDate?
+                                                                .ToString("dd.MM.yyyy")
+                                                                ?? "Не введено в эксплуатацию")
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Примечания -->
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        Дополнительная информация
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Equipment.Notes))
+                    {
+                        <p class="mb-0">
+                            @Model.Equipment.Notes
+                        </p>
+                    }
+                    else
+                    {
+                        <span class="text-muted">
+                            Дополнительная информация отсутствует.
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+
+            <!-- История жизненного цикла -->
+            <div class="card shadow-sm mb-5">
+
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-clock-rotate-left me-2"></i>
+                        История жизненного цикла
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    @if (Model.LifecycleEvents.Any())
+                    {
+                        <div class="list-group list-group-flush">
+
+                            @foreach (var lifecycleEvent in Model.LifecycleEvents)
+                            {
+                                <div class="list-group-item px-0 py-3">
+
+                                    <div class="d-flex justify-content-between align-items-start">
+
+                                        <div>
+
+                                            <h6 class="mb-1">
+                                                @lifecycleEvent.EventType
+                                            </h6>
+
+                                            <p class="mb-2">
+                                                @(lifecycleEvent.Description
+                                                                                        ?? "Описание отсутствует")
+                                    </p>
+
+                                    @if (lifecycleEvent.EquipmentStatus != null)
+                                            {
+                                                var isCurrentStatus =
+                                                lifecycleEvent.EquipmentStatusId ==
+                                                Model.Equipment.EquipmentStatusId;
+
+                                                var isDecommissioned =
+                                                lifecycleEvent.EquipmentStatus.Name == "Списано";
+
+                                                var badgeClass =
+                                                !isCurrentStatus
+                                                ? "bg-secondary"
+                                                : isDecommissioned
+                                                ? "bg-primary"
+                                                : "bg-success";
+
+                                                <span class="badge @badgeClass">
+                                                    Статус: @lifecycleEvent.EquipmentStatus.Name
+                                                </span>
+                                            }
+
+                                        </div>
+
+                                        <div class="text-muted text-nowrap ms-3">
+                                            @lifecycleEvent.EventDate.ToString("dd.MM.yyyy HH:mm")
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            }
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-muted">
+                            История жизненного цикла пока отсутствует.
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+                
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

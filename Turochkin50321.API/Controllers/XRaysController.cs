@@ -29,9 +29,10 @@ public class XRaysController : ControllerBase
         var result = new ResponseData<ListModel<EquipmentModel>>();
 
         var data = _context.XRays
-            .Include(x => x.Category)
-            .Where(x => String.IsNullOrEmpty(category)
-                     || x.Category.NormalizedName.Equals(category));
+    .Include(x => x.Category)
+    .Include(x => x.ManufacturerEntity)
+    .Where(x => String.IsNullOrEmpty(category)
+             || x.Category.NormalizedName.Equals(category));
 
         int totalPages =
             (int)Math.Ceiling(data.Count() / (double)pageSize);
@@ -62,13 +63,25 @@ public class XRaysController : ControllerBase
         return result;
     }
 
+    // GET: api/XRays/all
+    [HttpGet("all")]
+    public async Task<ActionResult<IEnumerable<EquipmentModel>>> GetAllEquipmentModels()
+    {
+        return await _context.XRays
+            .Include(x => x.Category)
+            .Include(x => x.ManufacturerEntity)
+            .OrderBy(x => x.Name)
+            .ToListAsync();
+    }
+
     // GET: api/XRay/5
     [HttpGet("{id}")]
     public async Task<ActionResult<ResponseData<EquipmentModel>>> GetXRay(int id)
     {
         var xray = await _context.XRays
-            .Include(x => x.Category)
-            .FirstOrDefaultAsync(x => x.Id == id);
+    .Include(x => x.Category)
+    .Include(x => x.ManufacturerEntity)
+    .FirstOrDefaultAsync(x => x.Id == id);
 
         if (xray == null)
         {

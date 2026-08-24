@@ -12,8 +12,12 @@ public class EquipmentModel
     public int Id { get; set; }          // id аппарата
     public string Name { get; set; }     // название модели
     public string Description { get; set; } // описание
-    public int Power { get; set; }              // мощность, кВт
-    public string Manufacturer { get; set; } // производитель
+    public int Power { get; set; }              // мощность, кВт 
+
+    public int? ManufacturerId { get; set; } // производитель
+
+    public Manufacturer? ManufacturerEntity { get; set; }
+
     public string? Image { get; set; }     // картинка
 
     public int CategoryId { get; set; }    // тип аппарата

@@ -1,0 +1,100 @@
+﻿@page
+@model Turochkin50321.UI.Areas.Admin.Pages.Equipment.DeleteModel
+
+@{
+    ViewData["Title"] = "Удаление оборудования";
+}
+
+<div class="container py-4">
+
+    <h1>Удаление оборудования</h1>
+
+    <div class="alert alert-warning mt-3">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+        Удаляйте только ошибочно зарегистрированные экземпляры оборудования.
+        Аппараты с историей жизненного цикла рекомендуется не удалять, а переводить
+        в соответствующий статус.
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                @Model.Equipment.InventoryNumber
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <dt class="col-sm-4">Модель</dt>
+                <dd class="col-sm-8">
+                    @(Model.Equipment.EquipmentModel?.Name ?? "Не указана")
+                </dd>
+
+                <dt class="col-sm-4">Производитель</dt>
+                <dd class="col-sm-8">
+                    @(Model.Equipment.EquipmentModel?
+                                        .ManufacturerEntity?.Name ?? "Не указан")
+                </dd>
+
+                <dt class="col-sm-4">Серийный номер</dt>
+                <dd class="col-sm-8">
+                    @Model.Equipment.SerialNumber
+                </dd>
+
+                <dt class="col-sm-4">Инвентарный номер</dt>
+                <dd class="col-sm-8">
+                    @Model.Equipment.InventoryNumber
+                </dd>
+
+                <dt class="col-sm-4">Статус</dt>
+                <dd class="col-sm-8">
+                    @(Model.Equipment.EquipmentStatus?.Name ?? "Не указан")
+                </dd>
+
+                <dt class="col-sm-4">Местонахождение</dt>
+                <dd class="col-sm-8">
+                    @(Model.Equipment.Location ?? "Не указано")
+                </dd>
+
+            </dl>
+
+        </div>
+
+    </div>
+
+    <form method="post">
+
+        <input type="hidden" asp-for="Equipment.Id" />
+
+        <button type="submit"
+                class="btn btn-danger">
+            <i class="fa-regular fa-trash-can"></i>
+            Удалить
+        </button>
+
+        <button type="submit"
+                asp-page-handler="Decommission"
+                class="btn btn-warning ms-2">
+            <i class="fa-solid fa-box-archive"></i>
+            Списать оборудование
+        </button>
+
+        <a asp-page="./Index"
+           class="btn btn-secondary ms-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            Назад к реестру
+        </a>
+
+    </form>
+
+</div>

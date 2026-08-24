@@ -55,6 +55,26 @@ namespace Turochkin50321.UI
 
             builder.Services.AddHttpClient<IProductService, ApiProductService>(opt => opt.BaseAddress=new Uri("https://localhost:7002/api/XRays"));
 
+            builder.Services
+                .AddHttpClient<IManufacturerService, ApiManufacturerService>(opt =>
+                    opt.BaseAddress =
+                    new Uri("https://localhost:7002/api/Manufacturers"));
+
+            builder.Services
+                .AddHttpClient<IEquipmentService, ApiEquipmentService>(opt =>
+                    opt.BaseAddress =
+                    new Uri("https://localhost:7002/api/Equipments"));
+
+            builder.Services
+                .AddHttpClient<IEquipmentStatusService, ApiEquipmentStatusService>(opt =>
+                    opt.BaseAddress =
+                    new Uri("https://localhost:7002/api/EquipmentStatuses"));
+
+            builder.Services
+                .AddHttpClient<ILifecycleEventService, ApiLifecycleEventService>(opt =>
+                    opt.BaseAddress =
+                        new Uri("https://localhost:7002/api/LifecycleEvents"));
+
             builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(opt => opt.BaseAddress =new Uri("https://localhost:7002/api/Categories"));
 
             builder.Services.AddControllersWithViews();

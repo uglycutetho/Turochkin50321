@@ -1,0 +1,92 @@
+﻿@page "{pageNo:int?}"
+@model Turochkin50321.UI.Areas.Admin.Pages.Models.IndexModel
+
+@{
+    ViewData["Title"] = "Модели оборудования";
+}
+
+<h1 class="mb-3">Модели оборудования</h1>
+
+<p>
+    <a asp-page="./Create" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i>
+        Добавить модель
+    </a>
+</p>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Производитель</th>
+            <th>Мощность, кВт</th>
+            <th>Изображение</th>
+            <th>Категория</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.XRays)
+        {
+            <tr>
+                <td>@item.Id</td>
+
+                <td>@item.Name</td>
+
+                <td>@item.Description</td>
+
+                <td>
+                    @(item.ManufacturerEntity?.Name ?? "Не указан")
+                </td>
+
+                <td>@item.Power</td>
+
+                <td>
+                    <img src="@item.Image"
+                         class="img-thumbnail"
+                         style="width:70px; height:70px; object-fit:cover;"
+                         alt="Изображение оборудования" />
+                </td>
+
+                <td>
+                    @(item.Category?.Name ?? "Не указана")
+                </td>
+
+                <td class="text-nowrap">
+
+                    <a asp-page="./Edit"
+                       asp-route-id="@item.Id"
+                       class="btn btn-success btn-sm">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Изменить
+                    </a>
+
+                    <a asp-page="./Details"
+                       asp-route-id="@item.Id"
+                       class="btn btn-info btn-sm">
+                        <i class="fa-solid fa-info"></i>
+                        Подробнее
+                    </a>
+
+                    <a asp-page="./Delete"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger btn-sm">
+                        <i class="fa-regular fa-trash-can"></i>
+                        Удалить
+                    </a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-center mb-5">
+    <pager admin="true"
+           current-page="@Model.CurrentPage"
+           total-pages="@Model.TotalPages">
+    </pager>
+</div>

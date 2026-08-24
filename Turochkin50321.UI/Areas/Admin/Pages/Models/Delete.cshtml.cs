@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Turochkin50321.Domain.Entities;
 using Turochkin50321.UI.Services;
 
-namespace Turochkin50321.UI.Areas.Admin.Pages
+namespace Turochkin50321.UI.Areas.Admin.Pages.Models
 {
     public class DeleteModel(IProductService productService) : PageModel
     {
@@ -46,5 +46,7 @@ namespace Turochkin50321.UI.Areas.Admin.Pages
                 return Content(ex.ToString()); // ВАЖНО: покажет реальную строку ошибки
             }
         }
+
+
     }
 }

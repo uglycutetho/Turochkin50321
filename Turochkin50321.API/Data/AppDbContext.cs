@@ -16,4 +16,51 @@ public class AppDbContext : DbContext
 
     public DbSet<Turochkin50321.Domain.Entities.Manufacturer> Manufacturers { get; set; }
 
+    public DbSet<Equipment> Equipments { get; set; }
+
+    public DbSet<EquipmentStatus> EquipmentStatuses { get; set; }
+
+    public DbSet<LifecycleEvent> LifecycleEvents { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // Нельзя удалить модель оборудования,
+        // если существуют конкретные аппараты этой модели
+        modelBuilder.Entity<Equipment>()
+            .HasOne(e => e.EquipmentModel)
+            .WithMany()
+            .HasForeignKey(e => e.EquipmentModelId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Нельзя удалить статус,
+        // если он используется хотя бы одним аппаратом
+        modelBuilder.Entity<Equipment>()
+            .HasOne(e => e.EquipmentStatus)
+            .WithMany()
+            .HasForeignKey(e => e.EquipmentStatusId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Equipment>()
+        .HasIndex(e => e.SerialNumber)
+        .IsUnique();
+
+        modelBuilder.Entity<Equipment>()
+            .HasIndex(e => e.InventoryNumber)
+            .IsUnique();
+
+        modelBuilder.Entity<LifecycleEvent>()
+            .HasOne(e => e.Equipment)
+            .WithMany()
+            .HasForeignKey(e => e.EquipmentId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<LifecycleEvent>()
+            .HasOne(e => e.EquipmentStatus)
+            .WithMany()
+            .HasForeignKey(e => e.EquipmentStatusId)
+            .OnDelete(DeleteBehavior.Restrict);
+    }
+
 }

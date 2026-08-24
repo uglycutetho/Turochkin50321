@@ -45,7 +45,7 @@ namespace Turochkin50321.API
 
             app.MapControllers();
 
-            //await DbInitializer.SetupData(app);
+            await DbInitializer.SetupData(app);
 
             app.Run();
         }
