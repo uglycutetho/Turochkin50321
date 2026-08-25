@@ -75,6 +75,16 @@ namespace Turochkin50321.UI
                     opt.BaseAddress =
                         new Uri("https://localhost:7002/api/LifecycleEvents"));
 
+            builder.Services
+                .AddHttpClient<IMaintenanceRecordService, ApiMaintenanceRecordService>(opt =>
+                    opt.BaseAddress =
+                        new Uri("https://localhost:7002/api/MaintenanceRecords"));
+
+            builder.Services
+                .AddHttpClient<IRepairRecordService, ApiRepairRecordService>(opt =>
+                    opt.BaseAddress =
+                        new Uri("https://localhost:7002/api/RepairRecords"));
+
             builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(opt => opt.BaseAddress =new Uri("https://localhost:7002/api/Categories"));
 
             builder.Services.AddControllersWithViews();

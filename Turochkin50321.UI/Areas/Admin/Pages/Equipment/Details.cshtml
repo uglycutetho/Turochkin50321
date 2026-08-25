@@ -4,7 +4,6 @@
 @{
     ViewData["Title"] = "Карточка оборудования";
 }
-
 <div class="container py-4">
 
     <!-- Заголовок -->
@@ -25,7 +24,6 @@
 
                 <i class="fa-solid fa-pen-to-square"></i>
                 Редактировать
-
             </a>
 
             <a asp-page="./Index"
@@ -33,14 +31,14 @@
 
                 <i class="fa-solid fa-arrow-left"></i>
                 Назад к реестру
-
             </a>
         </div>
 
     </div>
 
 
-    <div class="row g-4">
+    <!-- Верхняя часть карточки -->
+    <div class="row g-4 mb-4">
 
         <!-- Изображение и модель -->
         <div class="col-lg-4">
@@ -142,8 +140,9 @@
                                 Model.Equipment.EquipmentStatus.Name == "Списано";
 
                                 <span class="badge @(isDecommissioned
-                                                                  ? "bg-primary"
-                                                                  : "bg-success") fs-6">
+                                                                          ? "bg-primary"
+                                                                          : "bg-success") fs-6">
+
                                 @Model.Equipment.EquipmentStatus.Name
                             </span>
                                                         }
@@ -162,8 +161,7 @@
                             </div>
 
                             <strong>
-                                @(Model.Equipment.Location
-                                                                ?? "Не указано")
+                                @(Model.Equipment.Location ?? "Не указано")
                             </strong>
                         </div>
 
@@ -201,7 +199,7 @@
 
 
             <!-- Примечания -->
-            <div class="card shadow-sm mb-4">
+            <div class="card shadow-sm">
 
                 <div class="card-header">
                     <h5 class="mb-0">
@@ -228,6 +226,441 @@
 
             </div>
 
+        </div>
+
+    </div>
+
+
+            <!-- Ремонты -->
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header d-flex justify-content-between align-items-center">
+
+                    <button class="btn btn-link text-decoration-none p-0 text-dark"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#repairBlock"
+                            aria-expanded="false"
+                            aria-controls="repairBlock">
+
+                        <h5 class="mb-0">
+                            <i class="fa-solid fa-hammer me-2"></i>
+                            Ремонты
+
+                            <span class="badge bg-secondary ms-2">
+                                @Model.RepairHistory.Count
+                            </span>
+
+                            <i class="fa-solid fa-chevron-down ms-2"></i>
+                        </h5>
+
+                    </button>
+
+                    @if (Model.Equipment.EquipmentStatus?.Name != "Списано" &&
+                                        Model.Equipment.EquipmentStatus?.Name != "В ремонте")
+                    {
+                        <a asp-page="/Repair/Create"
+                           asp-route-equipmentId="@Model.Equipment.Id"
+                           class="btn btn-danger btn-sm">
+
+                            <i class="fa-solid fa-plus"></i>
+                            Добавить ремонт
+
+                        </a>
+                    }
+
+                </div>
+
+                <div id="repairBlock"
+                     class="collapse">
+
+                    <div class="card-body">
+
+                        @if (Model.RepairHistory.Any())
+                        {
+                            <div class="table-responsive">
+
+                                <table class="table table-striped align-middle">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Начало</th>
+                                            <th>Вид ремонта</th>
+                                            <th>Неисправность</th>
+                                            <th>Выполненные работы</th>
+                                            <th>Результат</th>
+                                            <th>Завершение</th>
+                                            <th>Специалист</th>
+                                            <th>Стоимость</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        @foreach (var repair in Model.RepairHistory)
+                                        {
+                                            <tr>
+
+                                                <td>
+                                                    @repair.RepairDate.ToString("dd.MM.yyyy")
+                                                </td>
+
+                                                <td>
+                                                    @repair.RepairType
+                                                </td>
+
+                                                <td>
+                                                    @repair.Description
+                                                </td>
+
+                                                <td>
+                                                    @(repair.WorkPerformed ?? "Не указаны")
+                                                </td>
+
+                                                <td>
+                                                    @if (repair.Result == "В процессе")
+                                                    {
+                                                        <span class="badge bg-warning text-dark">
+                                                            В процессе
+                                                        </span>
+                                                    }
+                                                    else if (repair.Result == "Завершён успешно")
+                                                    {
+                                                        <span class="badge bg-success">
+                                                            Завершён успешно
+                                                        </span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-secondary">
+                                                            @repair.Result
+                                                        </span>
+                                                    }
+                                            </td>
+
+                                            <td>
+                                                @(repair.CompletionDate?.ToString("dd.MM.yyyy")
+                                                                                            ?? "Не завершён")
+                                                                                                         </td>
+
+                                            <td>
+                                                @(repair.Technician ?? "Не указан")
+                                            </td>
+
+                                            <td>
+                                                @(repair.Cost.HasValue
+                                                                                            ? $"{repair.Cost.Value:F2} руб."
+                                                                                            : "Не указана")
+                                        </td>
+
+                                                <td>
+                                            @if (Model.Equipment.EquipmentStatus?.Name != "Списано")
+                                                    {
+                                                        <a asp-page="/Repair/Edit"
+                                                           asp-route-id="@repair.Id"
+                                                           class="btn btn-success btn-sm">
+
+                                                            <i class="fa-solid fa-pen-to-square"></i>
+                                                            Изменить
+
+                                                        </a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="text-muted">
+                                                            Недоступно
+                                                        </span>
+                                                    }
+                                                </td>
+
+                                            </tr>
+                                        }
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-muted">
+                                Ремонты для данного оборудования не зарегистрированы.
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Техническое обслуживание -->
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header d-flex justify-content-between align-items-center">
+
+                    <button class="btn btn-link text-decoration-none p-0 text-dark"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#maintenanceBlock"
+                            aria-expanded="false"
+                            aria-controls="maintenanceBlock">
+
+                        <h5 class="mb-0">
+                            <i class="fa-solid fa-screwdriver-wrench me-2"></i>
+                            Техническое обслуживание
+
+                            <span class="badge bg-secondary ms-2">
+                                @Model.MaintenanceHistory.Count
+                            </span>
+
+                            <i class="fa-solid fa-chevron-down ms-2"></i>
+                        </h5>
+
+                    </button>
+
+                    @if (Model.Equipment.EquipmentStatus?.Name != "Списано")
+                    {
+                        <a asp-page="/Maintenance/Create"
+                           asp-route-equipmentId="@Model.Equipment.Id"
+                           class="btn btn-primary btn-sm">
+
+                            <i class="fa-solid fa-plus"></i>
+                            Добавить ТО
+
+                        </a>
+                    }
+
+                </div>
+
+                <div id="maintenanceBlock"
+                     class="collapse">
+
+                    <div class="card-body">
+
+                        <!-- Переключатель -->
+                        <ul class="nav nav-tabs mb-3"
+                            id="maintenanceTabs"
+                            role="tablist">
+
+                            <li class="nav-item" role="presentation">
+
+                                <button class="nav-link active"
+                                        id="history-tab"
+                                        data-bs-toggle="tab"
+                                        data-bs-target="#maintenance-history"
+                                        type="button"
+                                        role="tab">
+
+                                    История ТО
+
+                                    <span class="badge bg-secondary ms-1">
+                                        @Model.MaintenanceHistory.Count
+                                    </span>
+
+                                </button>
+
+                            </li>
+
+                            <li class="nav-item" role="presentation">
+
+                                <button class="nav-link"
+                                        id="planned-tab"
+                                        data-bs-toggle="tab"
+                                        data-bs-target="#maintenance-planned"
+                                        type="button"
+                                        role="tab">
+
+                                    Предстоящие ТО
+
+                                    <span class="badge bg-primary ms-1">
+                                        @Model.PlannedMaintenance.Count
+                                    </span>
+
+                                </button>
+
+                            </li>
+
+                        </ul>
+
+                        <div class="tab-content">
+
+                            <!-- История ТО -->
+                            <div class="tab-pane fade show active"
+                                 id="maintenance-history"
+                                 role="tabpanel">
+
+                                @if (Model.MaintenanceHistory.Any())
+                                {
+                                    <div class="table-responsive">
+
+                                        <table class="table table-striped align-middle">
+
+                                            <thead>
+                                                <tr>
+                                                    <th>Дата</th>
+                                                    <th>Вид ТО</th>
+                                                    <th>Выполненные работы</th>
+                                                    <th>Результат</th>
+                                                    <th>Специалист</th>
+                                                    <th>Следующее ТО</th>
+                                                    <th>Действия</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+
+                                                @foreach (var maintenance in Model.MaintenanceHistory)
+                                                {
+                                                    <tr>
+
+                                                        <td>
+                                                            @maintenance.MaintenanceDate.ToString("dd.MM.yyyy")
+                                                        </td>
+
+                                                        <td>
+                                                            @maintenance.MaintenanceType
+                                                        </td>
+
+                                                        <td>
+                                                            @maintenance.Description
+                                                        </td>
+
+                                                        <td>
+                                                            @maintenance.Result
+                                                        </td>
+
+                                                        <td>
+                                                            @(maintenance.Technician ?? "Не указан")
+                                                        </td>
+
+                                                        <td>
+                                                            @(maintenance.NextMaintenanceDate?.ToString("dd.MM.yyyy")
+                                                                                                                ?? "Не назначено")
+                                                </td>
+
+                                                        <td>
+                                                    @if (Model.Equipment.EquipmentStatus?.Name != "Списано")
+                                                            {
+                                                                <a asp-page="/Maintenance/Edit"
+                                                                   asp-route-id="@maintenance.Id"
+                                                                   class="btn btn-success btn-sm">
+
+                                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                                    Изменить
+
+                                                                </a>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span class="text-muted">
+                                                                    Недоступно
+                                                                </span>
+                                                            }
+                                                        </td>
+
+                                                    </tr>
+                                                }
+
+                                            </tbody>
+
+                                        </table>
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="text-muted">
+                                        Техническое обслуживание ещё не проводилось.
+                                    </div>
+                                }
+
+                            </div>
+
+                            <!-- Предстоящие ТО -->
+                            <div class="tab-pane fade"
+                                 id="maintenance-planned"
+                                 role="tabpanel">
+
+                                @if (Model.PlannedMaintenance.Any())
+                                {
+                                    <div class="list-group list-group-flush">
+
+                                        @foreach (var maintenance in Model.PlannedMaintenance)
+                                        {
+                                            var daysLeft =
+                                            (maintenance.NextMaintenanceDate!.Value.Date
+                                            - DateTime.Today).Days;
+
+                                            <div class="list-group-item px-0 py-3">
+
+                                                <div class="d-flex justify-content-between align-items-start">
+
+                                                    <div>
+
+                                                        <h6 class="mb-1">
+                                                            Плановое техническое обслуживание
+                                                        </h6>
+
+                                                        <div class="text-muted mb-2">
+                                                            На основании ТО от
+                                                            @maintenance.MaintenanceDate.ToString("dd.MM.yyyy")
+                                                        </div>
+
+                                                        @if (!string.IsNullOrWhiteSpace(
+                                                                                                        maintenance.Technician))
+                                                        {
+                                                            <div>
+                                                                Ответственный:
+                                                                <strong>
+                                                                    @maintenance.Technician
+                                                                </strong>
+                                                            </div>
+                                                        }
+
+                                                    </div>
+
+                                                    <div class="text-end ms-3">
+
+                                                        <div>
+                                                            <strong>
+                                                                @maintenance.NextMaintenanceDate
+                                                                .Value
+                                                                .ToString("dd.MM.yyyy")
+                                                            </strong>
+                                                        </div>
+
+                                                        <span class="badge bg-primary mt-1">
+                                                            Через @daysLeft дн.
+                                                        </span>
+
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        }
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="text-muted">
+                                        Предстоящие технические обслуживания не назначены.
+                                    </div>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
 
             <!-- История жизненного цикла -->
             <div class="card shadow-sm mb-5">
@@ -244,6 +677,16 @@
                     @if (Model.LifecycleEvents.Any())
                     {
                         <div class="list-group list-group-flush">
+
+                            @{
+                                var latestStatusEvent = Model.LifecycleEvents
+                                .Where(e =>
+                                e.EventType != "Техническое обслуживание" &&
+                                e.EquipmentStatusId != null)
+                                .OrderByDescending(e => e.EventDate)
+                                .ThenByDescending(e => e.Id)
+                                .FirstOrDefault();
+                            }
 
                             @foreach (var lifecycleEvent in Model.LifecycleEvents)
                             {
@@ -264,30 +707,37 @@
 
                                     @if (lifecycleEvent.EquipmentStatus != null)
                                             {
-                                                var isCurrentStatus =
-                                                lifecycleEvent.EquipmentStatusId ==
-                                                Model.Equipment.EquipmentStatusId;
+                                                var isCurrentStatusEvent =
+                                                latestStatusEvent != null &&
+                                                lifecycleEvent.Id == latestStatusEvent.Id;
 
                                                 var isDecommissioned =
                                                 lifecycleEvent.EquipmentStatus.Name == "Списано";
 
                                                 var badgeClass =
-                                                !isCurrentStatus
+                                                !isCurrentStatusEvent
                                                 ? "bg-secondary"
                                                 : isDecommissioned
                                                 ? "bg-primary"
                                                 : "bg-success";
 
                                                 <span class="badge @badgeClass">
-                                                    Статус: @lifecycleEvent.EquipmentStatus.Name
+                                                    @lifecycleEvent.EquipmentStatus.Name
                                                 </span>
                                             }
 
                                         </div>
 
-                                        <div class="text-muted text-nowrap ms-3">
+                                    <div class="text-muted text-nowrap ms-3">
+                                        @if (lifecycleEvent.EventType == "Техническое обслуживание")
+                                        {
+                                            @lifecycleEvent.EventDate.ToString("dd.MM.yyyy")
+                                        }
+                                        else
+                                        {
                                             @lifecycleEvent.EventDate.ToString("dd.MM.yyyy HH:mm")
-                                        </div>
+                                        }
+                                    </div>
 
                                     </div>
 
@@ -303,9 +753,6 @@
                         </div>
                     }
 
-                </div>
-
-            </div>
 
                 
 

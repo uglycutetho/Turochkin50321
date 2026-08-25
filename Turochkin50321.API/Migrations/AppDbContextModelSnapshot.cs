@@ -169,6 +169,46 @@ namespace Turochkin50321.API.Migrations
                     b.ToTable("LifecycleEvents");
                 });
 
+            modelBuilder.Entity("Turochkin50321.Domain.Entities.MaintenanceRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EquipmentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("MaintenanceDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MaintenanceType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("NextMaintenanceDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Result")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Technician")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EquipmentId");
+
+                    b.ToTable("MaintenanceRecords");
+                });
+
             modelBuilder.Entity("Turochkin50321.Domain.Entities.Manufacturer", b =>
                 {
                     b.Property<int>("Id")
@@ -191,6 +231,57 @@ namespace Turochkin50321.API.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Manufacturers");
+                });
+
+            modelBuilder.Entity("Turochkin50321.Domain.Entities.RepairRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("CompletionDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("Cost")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EquipmentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("PreviousEquipmentStatusId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("RepairDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RepairType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Result")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Technician")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("WorkPerformed")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EquipmentId");
+
+                    b.HasIndex("PreviousEquipmentStatusId");
+
+                    b.ToTable("RepairRecords");
                 });
 
             modelBuilder.Entity("Turochkin50321.Domain.Entities.Equipment", b =>
@@ -245,6 +336,35 @@ namespace Turochkin50321.API.Migrations
                     b.Navigation("Equipment");
 
                     b.Navigation("EquipmentStatus");
+                });
+
+            modelBuilder.Entity("Turochkin50321.Domain.Entities.MaintenanceRecord", b =>
+                {
+                    b.HasOne("Turochkin50321.Domain.Entities.Equipment", "Equipment")
+                        .WithMany()
+                        .HasForeignKey("EquipmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Equipment");
+                });
+
+            modelBuilder.Entity("Turochkin50321.Domain.Entities.RepairRecord", b =>
+                {
+                    b.HasOne("Turochkin50321.Domain.Entities.Equipment", "Equipment")
+                        .WithMany()
+                        .HasForeignKey("EquipmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Turochkin50321.Domain.Entities.EquipmentStatus", "PreviousEquipmentStatus")
+                        .WithMany()
+                        .HasForeignKey("PreviousEquipmentStatusId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Equipment");
+
+                    b.Navigation("PreviousEquipmentStatus");
                 });
 #pragma warning restore 612, 618
         }

@@ -6,7 +6,13 @@ namespace Turochkin50321.UI.Services;
 public interface IEquipmentService
 {
     // Получить список всех конкретных аппаратов
-    Task<ResponseData<IEnumerable<Equipment>>> GetEquipmentListAsync();
+    Task<ResponseData<ListModel<Equipment>>> GetEquipmentListAsync(
+    string? search = null,
+    int? statusId = null,
+    int? manufacturerId = null,
+    int? categoryId = null,
+    int pageNo = 1,
+    int pageSize = 5);
 
     // Получить конкретный аппарат по Id
     Task<ResponseData<Equipment>> GetEquipmentByIdAsync(int id);

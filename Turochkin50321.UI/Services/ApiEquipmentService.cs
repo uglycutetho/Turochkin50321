@@ -6,24 +6,65 @@ namespace Turochkin50321.UI.Services;
 
 public class ApiEquipmentService(HttpClient http) : IEquipmentService
 {
-    public async Task<ResponseData<IEnumerable<Equipment>>> GetEquipmentListAsync()
+    public async Task<ResponseData<ListModel<Equipment>>> GetEquipmentListAsync(
+    string? search = null,
+    int? statusId = null,
+    int? manufacturerId = null,
+    int? categoryId = null,
+    int pageNo = 1,
+    int pageSize = 5)
     {
-        var response = await http.GetAsync(http.BaseAddress);
+        var baseUrl =
+            http.BaseAddress!.ToString().TrimEnd('/');
+
+        var queryParameters = new List<string>
+    {
+        $"pageNo={pageNo}",
+        $"pageSize={pageSize}"
+    };
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            queryParameters.Add(
+                $"search={Uri.EscapeDataString(search)}");
+        }
+
+        if (statusId.HasValue)
+        {
+            queryParameters.Add(
+                $"statusId={statusId.Value}");
+        }
+
+        if (manufacturerId.HasValue)
+        {
+            queryParameters.Add(
+                $"manufacturerId={manufacturerId.Value}");
+        }
+
+        if (categoryId.HasValue)
+        {
+            queryParameters.Add(
+                $"categoryId={categoryId.Value}");
+        }
+
+        var url =
+            baseUrl + "?" + string.Join("&", queryParameters);
+
+        var response =
+            await http.GetAsync(url);
 
         if (response.IsSuccessStatusCode)
         {
-            var equipments =
-                await response.Content
-                    .ReadFromJsonAsync<IEnumerable<Equipment>>();
-
-            return new ResponseData<IEnumerable<Equipment>>
-            {
-                Data = equipments ?? new List<Equipment>(),
-                Success = true
-            };
+            return await response.Content
+                .ReadFromJsonAsync<ResponseData<ListModel<Equipment>>>()
+                ?? new ResponseData<ListModel<Equipment>>
+                {
+                    Success = false,
+                    ErrorMessage = "Пустой ответ API"
+                };
         }
 
-        return new ResponseData<IEnumerable<Equipment>>
+        return new ResponseData<ListModel<Equipment>>
         {
             Success = false,
             ErrorMessage = "Ошибка получения списка оборудования"

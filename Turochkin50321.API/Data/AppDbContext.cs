@@ -22,6 +22,10 @@ public class AppDbContext : DbContext
 
     public DbSet<LifecycleEvent> LifecycleEvents { get; set; }
 
+    public DbSet<MaintenanceRecord> MaintenanceRecords { get; set; }
+
+    public DbSet<RepairRecord> RepairRecords { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -60,6 +64,24 @@ public class AppDbContext : DbContext
             .HasOne(e => e.EquipmentStatus)
             .WithMany()
             .HasForeignKey(e => e.EquipmentStatusId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<MaintenanceRecord>()
+            .HasOne(m => m.Equipment)
+            .WithMany()
+            .HasForeignKey(m => m.EquipmentId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<RepairRecord>()
+            .HasOne(r => r.Equipment)
+            .WithMany()
+            .HasForeignKey(r => r.EquipmentId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<RepairRecord>()
+            .HasOne(r => r.PreviousEquipmentStatus)
+            .WithMany()
+            .HasForeignKey(r => r.PreviousEquipmentStatusId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 

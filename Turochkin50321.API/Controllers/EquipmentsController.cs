@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Turochkin50321.API.Data;
 using Turochkin50321.Domain.Entities;
+using Turochkin50321.Domain.Models;
 
 namespace Turochkin50321.API.Controllers;
 
@@ -18,16 +19,98 @@ public class EquipmentsController : ControllerBase
 
     // GET: api/Equipments
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Equipment>>> GetEquipments()
+    public async Task<ActionResult<ResponseData<ListModel<Equipment>>>>
+        GetEquipments(
+            string? search,
+            int? statusId,
+            int? manufacturerId,
+            int? categoryId,
+            int pageNo = 1,
+            int pageSize = 5)
     {
-        return await _context.Equipments
+        var query = _context.Equipments
             .Include(e => e.EquipmentModel)
-            .ThenInclude(m => m.ManufacturerEntity)
+                .ThenInclude(m => m.ManufacturerEntity)
             .Include(e => e.EquipmentModel)
-            .ThenInclude(m => m.Category)
+                .ThenInclude(m => m.Category)
             .Include(e => e.EquipmentStatus)
+            .AsQueryable();
+
+        // Поиск
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            search = search.Trim().ToLower();
+
+            query = query.Where(e =>
+                e.SerialNumber.ToLower().Contains(search) ||
+
+                (e.InventoryNumber != null &&
+                 e.InventoryNumber.ToLower().Contains(search)) ||
+
+                (e.EquipmentModel != null &&
+                 e.EquipmentModel.Name.ToLower().Contains(search)));
+        }
+
+        // Фильтр по статусу
+        if (statusId.HasValue)
+        {
+            query = query.Where(e =>
+                e.EquipmentStatusId == statusId.Value);
+        }
+        // Фильтр по производителю
+        if (manufacturerId.HasValue)
+        {
+            query = query.Where(e =>
+                e.EquipmentModel != null &&
+                e.EquipmentModel.ManufacturerId == manufacturerId.Value);
+        }
+
+        // Фильтр по категории
+        if (categoryId.HasValue)
+        {
+            query = query.Where(e =>
+                e.EquipmentModel != null &&
+                e.EquipmentModel.CategoryId == categoryId.Value);
+        }
+
+        // Общее количество записей после фильтрации
+        var totalCount =
+            await query.CountAsync();
+
+        var totalPages =
+            (int)Math.Ceiling(
+                totalCount / (double)pageSize);
+
+        // Защита от некорректного номера страницы
+        if (pageNo < 1)
+        {
+            pageNo = 1;
+        }
+
+        if (totalPages > 0 &&
+            pageNo > totalPages)
+        {
+            pageNo = totalPages;
+        }
+
+        // Получаем только нужную страницу
+        var equipments = await query
             .OrderBy(e => e.Id)
+            .Skip((pageNo - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync();
+
+        return new ResponseData<ListModel<Equipment>>
+        {
+            Success = true,
+
+            Data = new ListModel<Equipment>
+            {
+                Items = equipments,
+                CurrentPage = pageNo,
+                TotalPages = totalPages
+            }
+        };
     }
 
     // GET: api/Equipments/5

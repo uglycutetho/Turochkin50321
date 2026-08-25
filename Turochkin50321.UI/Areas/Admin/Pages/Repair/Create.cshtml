@@ -1,0 +1,246 @@
+﻿@page
+@model Turochkin50321.UI.Areas.Admin.Pages.Repair.CreateModel
+
+@{
+    ViewData["Title"] = "Регистрация ремонта";
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h1 class="mb-1">
+            Регистрация ремонта
+        </h1>
+
+        <div class="text-muted">
+            Регистрация нового ремонта оборудования
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger">
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+            @Model.ErrorMessage
+        </div>
+    }
+
+    <!-- Информация об оборудовании -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa-solid fa-x-ray me-2"></i>
+                Оборудование
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <div class="text-muted">
+                        Модель
+                    </div>
+
+                    <strong>
+                        @(Model.Equipment.EquipmentModel?.Name
+                                                ?? "Не указана")
+                    </strong>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="text-muted">
+                        Инвентарный номер
+                    </div>
+
+                    <strong>
+                        @Model.Equipment.InventoryNumber
+                    </strong>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted">
+                        Серийный номер
+                    </div>
+
+                    <strong>
+                        @Model.Equipment.SerialNumber
+                    </strong>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted">
+                        Текущий статус
+                    </div>
+
+                    <span class="badge bg-success">
+                        @(Model.Equipment.EquipmentStatus?.Name
+                                                ?? "Не указан")
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Данные ремонта -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa-solid fa-hammer me-2"></i>
+                Сведения о ремонте
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <input type="hidden"
+                       asp-for="RepairRecord.EquipmentId" />
+
+                <input type="hidden"
+                       asp-for="RepairRecord.Result" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="RepairRecord.RepairDate"
+                               class="form-label">
+                            Дата начала ремонта
+                        </label>
+
+                        <input asp-for="RepairRecord.RepairDate"
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="RepairRecord.RepairDate"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="RepairRecord.RepairType"
+                               class="form-label">
+                            Вид ремонта
+                        </label>
+
+                        <select asp-for="RepairRecord.RepairType"
+                                asp-items="Model.RepairTypes"
+                                class="form-select">
+
+                            <option value="">
+                                Выберите вид ремонта
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="RepairRecord.RepairType"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="RepairRecord.Description"
+                           class="form-label">
+                        Описание неисправности
+                    </label>
+
+                    <textarea asp-for="RepairRecord.Description"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Опишите выявленную неисправность"></textarea>
+
+                    <span asp-validation-for="RepairRecord.Description"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="RepairRecord.Technician"
+                           class="form-label">
+                        Ответственный специалист
+                    </label>
+
+                    <input asp-for="RepairRecord.Technician"
+                           class="form-control"
+                           placeholder="Например: Иванов И.И." />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="RepairRecord.Notes"
+                           class="form-label">
+                        Примечания
+                    </label>
+
+                    <textarea asp-for="RepairRecord.Notes"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Дополнительная информация"></textarea>
+
+                </div>
+
+                <div class="alert alert-info">
+
+                    <i class="fa-solid fa-circle-info me-2"></i>
+
+                    После регистрации ремонта оборудование будет
+                    автоматически переведено в статус
+
+                    <strong>«В ремонте»</strong>.
+
+                </div>
+
+                <div class="mt-4 mb-3">
+
+                    <button type="submit"
+                            class="btn btn-danger">
+
+                        <i class="fa-solid fa-hammer"></i>
+                        Начать ремонт
+
+                    </button>
+
+                    <a asp-page="/Equipment/Details"
+                       asp-route-id="@Model.Equipment.Id"
+                       class="btn btn-secondary ms-2">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Назад к карточке
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}
