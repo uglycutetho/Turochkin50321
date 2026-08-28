@@ -6,46 +6,91 @@
 
 <div class="col-4 p-3">
 
-    <div class="card border-dark h-100">
+    <article class="catalog-card h-100">
 
-        <img class="card-img-top"
-             src="@Model.Image"
-             alt="Изображение оборудования" />
+        <!-- Изображение -->
+        <div class="catalog-card-image">
 
-        <div class="card-body">
+            <img src="@Model.Image"
+                 alt="@Model.Name" />
 
-            <h5 class="card-title">@Model.Name</h5>
+        </div>
 
-            <p class="card-text">
+
+        <!-- Содержимое -->
+        <div class="catalog-card-body">
+
+            <h3 class="catalog-card-title">
+                @Model.Name
+            </h3>
+
+            <p class="catalog-card-description">
                 @Model.Description
             </p>
 
-            <span class="badge bg-secondary">
-                Производитель: @(Model.ManufacturerEntity?.Name ?? "Не указан")
-            </span>
 
-            <div class="mt-2">
-                <span class="badge bg-dark">
-                    Мощность: @Model.Power кВт
-                </span>
+            <!-- Характеристики -->
+            <div class="catalog-card-specs">
+
+                <div class="catalog-spec">
+
+                    <span class="catalog-spec-icon">
+                        <i class="fa-solid fa-industry"></i>
+                    </span>
+
+                    <div>
+                        <div class="catalog-spec-label">
+                            Производитель
+                        </div>
+
+                        <div class="catalog-spec-value">
+                            @(Model.ManufacturerEntity?.Name ?? "Не указан")
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="catalog-spec">
+
+                    <span class="catalog-spec-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </span>
+
+                    <div>
+                        <div class="catalog-spec-label">
+                            Мощность
+                        </div>
+
+                        <div class="catalog-spec-value">
+                            @Model.Power кВт
+                        </div>
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
 
-        <div class="card-footer text-center">
 
-            <a class="btn btn-outline-primary"
+        <!-- Нижняя часть -->
+        <div class="catalog-card-footer">
+
+            <a class="catalog-cart-button"
                asp-controller="Cart"
                asp-action="Add"
                asp-route-id="@Model.Id"
                asp-route-returnUrl="@returnUrl">
 
                 <i class="fa-solid fa-cart-shopping"></i>
+
                 Добавить в корзину
+
             </a>
 
         </div>
 
-    </div>
+    </article>
 
 </div>

@@ -5,85 +5,151 @@
     ViewData["Title"] = "Администрирование";
 }
 
-<div class="container py-4">
+<div class="admin-page">
 
-    <div class="mb-4">
-        <h1>Администрирование</h1>
+    <!-- Заголовок -->
+    <div class="admin-header">
 
-        <p class="text-muted">
-            Управление моделями и конкретными экземплярами медицинского
-            рентгеновского оборудования.
+        <div class="section-kicker">
+            <i class="fa-solid fa-gear"></i>
+            Панель управления
+        </div>
+
+        <h1 class="admin-title">
+            Администрирование
+        </h1>
+
+        <p class="admin-description">
+            Управление моделями, зарегистрированным оборудованием
+            и заявками пользователей.
         </p>
+
     </div>
 
-    <div class="row g-4">
+
+    <!-- Разделы -->
+    <div class="row g-4 admin-grid">
 
         <!-- Модели оборудования -->
         <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
 
-                <div class="card-body d-flex flex-column">
+            <div class="admin-card h-100">
 
-                    <div class="mb-3">
-                        <i class="fa-solid fa-layer-group fa-3x text-primary"></i>
-                    </div>
+                <div class="admin-card-icon admin-card-icon-primary">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
 
-                    <h4 class="card-title">
+                <div class="admin-card-content">
+
+                    <h3>
                         Модели оборудования
-                    </h4>
+                    </h3>
 
-                    <p class="card-text text-muted">
-                        Управление каталогом моделей рентгеновского оборудования,
-                        их характеристиками, категориями и производителями.
+                    <p>
+                        Управление каталогом моделей рентгеновского
+                        оборудования, характеристиками, категориями
+                        и производителями.
                     </p>
 
-                    <div class="mt-auto">
-                        <a asp-area="Admin"
-                           asp-page="/Models/Index"
-                           class="btn btn-primary">
+                </div>
 
-                            <i class="fa-solid fa-list"></i>
-                            Открыть модели
+                <div class="admin-card-footer">
 
-                        </a>
-                    </div>
+                    <a asp-area="Admin"
+                       asp-page="/Models/Index"
+                       class="admin-card-button admin-card-button-primary">
+
+                        Открыть модели
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
 
                 </div>
+
             </div>
+
         </div>
+
 
         <!-- Реестр оборудования -->
         <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
 
-                <div class="card-body d-flex flex-column">
+            <div class="admin-card h-100">
 
-                    <div class="mb-3">
-                        <i class="fa-solid fa-clipboard-list fa-3x text-success"></i>
-                    </div>
+                <div class="admin-card-icon admin-card-icon-success">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
 
-                    <h4 class="card-title">
+                <div class="admin-card-content">
+
+                    <h3>
                         Реестр оборудования
-                    </h4>
+                    </h3>
 
-                    <p class="card-text text-muted">
-                        Учёт конкретных экземпляров оборудования, серийных и
-                        инвентарных номеров, статусов и текущего местонахождения.
+                    <p>
+                        Учёт конкретных экземпляров оборудования,
+                        серийных и инвентарных номеров,
+                        статусов и местонахождения.
                     </p>
 
-                    <div class="mt-auto">
-                        <a asp-area="Admin"
-                           asp-page="/Equipment/Index"
-                           class="btn btn-success">
+                </div>
 
-                            <i class="fa-solid fa-arrow-right"></i>
-                            Открыть реестр
+                <div class="admin-card-footer">
 
-                        </a>
-                    </div>
+                    <a asp-area="Admin"
+                       asp-page="/Equipment/Index"
+                       class="admin-card-button admin-card-button-success">
+
+                        Открыть реестр
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
 
                 </div>
+
             </div>
+
+        </div>
+
+
+        <!-- Заявки -->
+        <div class="col-md-6">
+
+            <div class="admin-card h-100">
+
+                <div class="admin-card-icon admin-card-icon-warning">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+
+                <div class="admin-card-content">
+
+                    <h3>
+                        Заявки пользователей
+                    </h3>
+
+                    <p>
+                        Просмотр поступивших заявок,
+                        контактных данных заказчиков,
+                        состава заявок и их текущего состояния.
+                    </p>
+
+                </div>
+
+                <div class="admin-card-footer">
+
+                    <a asp-area="Admin"
+                       asp-page="/Requests/Index"
+                       class="admin-card-button admin-card-button-warning">
+
+                        Открыть заявки
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
 
     </div>

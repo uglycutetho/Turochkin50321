@@ -5,56 +5,111 @@
     ViewData["Title"] = "Информация о модели оборудования";
 }
 
-<h1>Информация о модели оборудования</h1>
+<div class="admin-form-page">
 
-<div>
-    <h4>@Model.XRay.Name</h4>
-    <hr />
+    <div class="admin-form-header">
 
-    <dl class="row">
+        <div class="section-kicker">
+            <i class="fa-solid fa-layer-group"></i>
+            Каталог моделей
+        </div>
 
-        <dt class="col-sm-2">Id</dt>
-        <dd class="col-sm-10">@Model.XRay.Id</dd>
+        <h1 class="admin-form-title">
+            Информация о модели оборудования
+        </h1>
 
-        <dt class="col-sm-2">Название</dt>
-        <dd class="col-sm-10">@Model.XRay.Name</dd>
+        <p class="admin-form-description">
+            Подробные сведения о выбранной модели.
+        </p>
 
-        <dt class="col-sm-2">Описание</dt>
-        <dd class="col-sm-10">@Model.XRay.Description</dd>
+    </div>
 
-        <dt class="col-sm-2">Производитель</dt>
-        <dd class="col-sm-10">
-            @(Model.XRay.ManufacturerEntity?.Name ?? "Не указан")
-        </dd>
 
-        <dt class="col-sm-2">Мощность</dt>
-        <dd class="col-sm-10">@Model.XRay.Power кВт</dd>
+    <div class="model-details-card">
 
-        <dt class="col-sm-2">Изображение</dt>
-        <dd class="col-sm-10">
-            <img src="@Model.XRay.Image"
-                 class="img-thumbnail"
-                 style="max-height:120px;"
-                 alt="Изображение оборудования" />
-        </dd>
+        <div class="model-details-image">
 
-        <dt class="col-sm-2">Категория</dt>
-        <dd class="col-sm-10">
-            @(Model.XRay.Category?.Name ?? "Не указана")
-        </dd>
+            @if (!string.IsNullOrEmpty(Model.XRay.Image))
+            {
+                <img src="@Model.XRay.Image"
+                     alt="@Model.XRay.Name" />
+            }
+            else
+            {
+                <div class="model-details-image-empty">
+                    <i class="fa-solid fa-image"></i>
+                    <span>Изображение отсутствует</span>
+                </div>
+            }
 
-    </dl>
-</div>
+        </div>
 
-<div>
-    <a asp-page="./Edit"
-       asp-route-id="@Model.XRay.Id"
-       class="btn btn-primary">
-        Изменить
-    </a>
 
-    <a asp-page="./Index"
-       class="btn btn-secondary ms-2">
-        Вернуться к списку
-    </a>
+        <div class="model-details-content">
+
+            <h2>
+                @Model.XRay.Name
+            </h2>
+
+            <p class="model-details-description">
+                @Model.XRay.Description
+            </p>
+
+
+            <div class="model-details-grid">
+
+                <div class="model-details-item">
+                    <span>Id</span>
+                    <strong>#@Model.XRay.Id</strong>
+                </div>
+
+                <div class="model-details-item">
+                    <span>Производитель</span>
+                    <strong>
+                        @(Model.XRay.ManufacturerEntity?.Name ?? "Не указан")
+                    </strong>
+                </div>
+
+                <div class="model-details-item">
+                    <span>Категория</span>
+                    <strong>
+                        @(Model.XRay.Category?.Name ?? "Не указана")
+                    </strong>
+                </div>
+
+                <div class="model-details-item">
+                    <span>Мощность</span>
+                    <strong>
+                        @Model.XRay.Power кВт
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="model-details-actions">
+
+                <a asp-page="./Index"
+                   class="cart-secondary-button">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Вернуться к списку
+
+                </a>
+
+                <a asp-page="./Edit"
+                   asp-route-id="@Model.XRay.Id"
+                   class="cart-primary-button">
+
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    Изменить
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>

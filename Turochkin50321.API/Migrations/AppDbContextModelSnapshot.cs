@@ -117,6 +117,72 @@ namespace Turochkin50321.API.Migrations
                     b.ToTable("XRays");
                 });
 
+            modelBuilder.Entity("Turochkin50321.Domain.Entities.EquipmentRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Comment")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ContactPerson")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Organization")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserEmail")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EquipmentRequests");
+                });
+
+            modelBuilder.Entity("Turochkin50321.Domain.Entities.EquipmentRequestItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("EquipmentModelId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("EquipmentModelName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EquipmentRequestId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EquipmentRequestId");
+
+                    b.ToTable("EquipmentRequestItems");
+                });
+
             modelBuilder.Entity("Turochkin50321.Domain.Entities.EquipmentStatus", b =>
                 {
                     b.Property<int>("Id")
@@ -320,6 +386,17 @@ namespace Turochkin50321.API.Migrations
                     b.Navigation("ManufacturerEntity");
                 });
 
+            modelBuilder.Entity("Turochkin50321.Domain.Entities.EquipmentRequestItem", b =>
+                {
+                    b.HasOne("Turochkin50321.Domain.Entities.EquipmentRequest", "EquipmentRequest")
+                        .WithMany("Items")
+                        .HasForeignKey("EquipmentRequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EquipmentRequest");
+                });
+
             modelBuilder.Entity("Turochkin50321.Domain.Entities.LifecycleEvent", b =>
                 {
                     b.HasOne("Turochkin50321.Domain.Entities.Equipment", "Equipment")
@@ -365,6 +442,11 @@ namespace Turochkin50321.API.Migrations
                     b.Navigation("Equipment");
 
                     b.Navigation("PreviousEquipmentStatus");
+                });
+
+            modelBuilder.Entity("Turochkin50321.Domain.Entities.EquipmentRequest", b =>
+                {
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }

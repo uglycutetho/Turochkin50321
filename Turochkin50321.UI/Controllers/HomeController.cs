@@ -1,29 +1,45 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Turochkin50321.UI.Models;
+using Turochkin50321.UI.Services;
 
-namespace Turochkin50321.UI.Controllers
+namespace Turochkin50321.UI.Controllers;
+
+public class HomeController : Controller
 {
-    public class HomeController : Controller
+    private readonly IDashboardService _dashboardService;
+    private readonly ICategoryService _categoryService;
+
+    public HomeController(
+        IDashboardService dashboardService,
+        ICategoryService categoryService)
     {
+        _dashboardService = dashboardService;
+        _categoryService = categoryService;
+    }
 
-        public IActionResult Index()
+    public async Task<IActionResult> Index()
+    {
+        var model = new HomeViewModel();
+
+        // Категории нужны всем пользователям
+        // для карусели видов оборудования
+        var categoryResponse =
+            await _categoryService.GetCategoryListAsync();
+
+        if (categoryResponse.Success &&
+            categoryResponse.Data != null)
         {
-            ViewData["TitleText"] = "Лабораторная работа №2";
-
-            var data = new List<ListDemo>
-            {
-                new ListDemo { Id = 1, Name = "1" },
-                new ListDemo { Id = 2, Name = "2" },
-                new ListDemo { Id = 3, Name = "3" }
-            };
-
-            var model = new IndexViewModel
-            {
-                Items = new SelectList(data, "Id", "Name")
-            };
-
-            return View(model);
+            model.Categories = categoryResponse.Data;
         }
+
+        // Аналитику загружаем только для администратора
+        if (User.Identity?.IsAuthenticated == true &&
+            User.IsInRole("admin"))
+        {
+            model.Dashboard =
+                await _dashboardService.GetDashboardAsync();
+        }
+
+        return View(model);
     }
 }

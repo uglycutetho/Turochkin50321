@@ -26,6 +26,10 @@ public class AppDbContext : DbContext
 
     public DbSet<RepairRecord> RepairRecords { get; set; }
 
+    public DbSet<EquipmentRequest> EquipmentRequests { get; set; }
+
+    public DbSet<EquipmentRequestItem> EquipmentRequestItems { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -83,6 +87,12 @@ public class AppDbContext : DbContext
             .WithMany()
             .HasForeignKey(r => r.PreviousEquipmentStatusId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<EquipmentRequestItem>()
+            .HasOne(i => i.EquipmentRequest)
+            .WithMany(r => r.Items)
+            .HasForeignKey(i => i.EquipmentRequestId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 
 }

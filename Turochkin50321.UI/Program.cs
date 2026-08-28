@@ -85,9 +85,27 @@ namespace Turochkin50321.UI
                     opt.BaseAddress =
                         new Uri("https://localhost:7002/api/RepairRecords"));
 
+            builder.Services
+                .AddHttpClient<IDashboardService, ApiDashboardService>(opt =>
+                    opt.BaseAddress =
+                        new Uri("https://localhost:7002/api/Dashboard"));
+
+            builder.Services
+                .AddHttpClient<IEquipmentRequestService, ApiEquipmentRequestService>(opt =>
+                    opt.BaseAddress =
+                        new Uri("https://localhost:7002/api/EquipmentRequests"));
+
             builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(opt => opt.BaseAddress =new Uri("https://localhost:7002/api/Categories"));
 
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddRazorPages(options =>
+            {
+                options.Conventions.AuthorizeAreaFolder(
+                    "Admin",
+                    "/",
+                    "admin");
+            });
 
             var app = builder.Build();
 
@@ -108,6 +126,8 @@ namespace Turochkin50321.UI
             app.UseRouting();
 
             app.UseLogger();
+
+            app.UseAuthentication();
 
             app.UseAuthorization();
 

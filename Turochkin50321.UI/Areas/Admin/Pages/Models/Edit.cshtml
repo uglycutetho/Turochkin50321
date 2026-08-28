@@ -5,100 +5,271 @@
     ViewData["Title"] = "Редактирование модели оборудования";
 }
 
-<h1>Редактирование модели оборудования</h1>
+<div class="admin-form-page">
 
-<hr />
+    <!-- Заголовок -->
+    <div class="admin-form-header">
 
-<div class="row">
-    <div class="col-md-6">
+        <div class="section-kicker">
+            <i class="fa-solid fa-layer-group"></i>
+            Каталог моделей
+        </div>
 
-        <form method="post">
+        <h1 class="admin-form-title">
+            Редактирование модели оборудования
+        </h1>
 
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <input type="hidden" asp-for="XRay.Id" />
-
-            <div class="mb-3">
-                <label asp-for="XRay.Name" class="form-label">Название</label>
-                <input asp-for="XRay.Name" class="form-control" />
-                <span asp-validation-for="XRay.Name" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="XRay.Description" class="form-label">Описание</label>
-                <input asp-for="XRay.Description" class="form-control" />
-                <span asp-validation-for="XRay.Description" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Производитель</label>
-
-                <select id="XRay_ManufacturerId"
-                        name="XRay.ManufacturerId"
-                        class="form-select">
-
-                    <option value="">Выберите производителя</option>
-
-                    @foreach (var manufacturer in Model.Manufacturers)
-                    {
-                        if (manufacturer.Id == Model.XRay.ManufacturerId)
-                        {
-                            <option value="@manufacturer.Id" selected="selected">
-                                @manufacturer.Name
-                            </option>
-                        }
-                        else
-                        {
-                            <option value="@manufacturer.Id">
-                                @manufacturer.Name
-                            </option>
-                        }
-                    }
-                </select>
-
-                <span asp-validation-for="XRay.ManufacturerId"
-                      class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="XRay.Power" class="form-label">Мощность, кВт</label>
-                <input asp-for="XRay.Power" class="form-control" />
-                <span asp-validation-for="XRay.Power" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="XRay.Image" class="form-label">Изображение</label>
-                <input asp-for="XRay.Image" class="form-control" />
-                <span asp-validation-for="XRay.Image" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="XRay.CategoryId" class="form-label">Категория</label>
-
-                <select asp-for="XRay.CategoryId"
-                    class="form-select"
-                    asp-items="Model.Categories">
-                    <option value="">Выберите категорию</option>
-                </select>
-
-                <span asp-validation-for="XRay.CategoryId"
-                      class="text-danger"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary">
-                Сохранить
-            </button>
-
-            <a asp-page="./Index" class="btn btn-secondary ms-2">
-                Назад
-            </a>
-
-        </form>
+        <p class="admin-form-description">
+            @Model.XRay.Name
+        </p>
 
     </div>
+
+
+    <div class="admin-form-card">
+
+        <!-- Заголовок карточки -->
+        <div class="admin-form-card-header">
+
+            <div class="admin-form-card-icon">
+                <i class="fa-solid fa-pen-to-square"></i>
+            </div>
+
+            <div>
+
+                <h4>
+                    Данные модели
+                </h4>
+
+                <p>
+                    Измените необходимые характеристики модели оборудования.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Форма -->
+        <div class="admin-form-card-body">
+
+            <form method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="admin-form-validation">
+                </div>
+
+
+                <input type="hidden"
+                       asp-for="XRay.Id" />
+
+
+                <div class="admin-form-grid">
+
+
+                    <!-- Название -->
+                    <div class="admin-form-field">
+
+                        <label asp-for="XRay.Name">
+                            Название
+                        </label>
+
+                        <input asp-for="XRay.Name"
+                               class="admin-form-input" />
+
+                        <span asp-validation-for="XRay.Name"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Производитель -->
+                    <div class="admin-form-field">
+
+                        <label>
+                            Производитель
+                        </label>
+
+                        <select id="XRay_ManufacturerId"
+                                name="XRay.ManufacturerId"
+                                class="admin-form-input">
+
+                            <option value="">
+                                Выберите производителя
+                            </option>
+
+                            @foreach (var manufacturer in Model.Manufacturers)
+                            {
+                                if (manufacturer.Id ==
+                                Model.XRay.ManufacturerId)
+                                {
+                                    <option value="@manufacturer.Id"
+                                            selected="selected">
+
+                                        @manufacturer.Name
+
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@manufacturer.Id">
+
+                                        @manufacturer.Name
+
+                                    </option>
+                                }
+                            }
+
+                        </select>
+
+                        <span asp-validation-for="XRay.ManufacturerId"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Категория -->
+                    <div class="admin-form-field">
+
+                        <label asp-for="XRay.CategoryId">
+                            Категория
+                        </label>
+
+                        <select asp-for="XRay.CategoryId"
+                                asp-items="Model.Categories"
+                                class="admin-form-input">
+
+                            <option value="">
+                                Выберите категорию
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="XRay.CategoryId"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Мощность -->
+                    <div class="admin-form-field">
+
+                        <label asp-for="XRay.Power">
+                            Мощность, кВт
+                        </label>
+
+                        <input asp-for="XRay.Power"
+                               class="admin-form-input" />
+
+                        <span asp-validation-for="XRay.Power"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Описание -->
+                    <div class="admin-form-field admin-form-field-full">
+
+                        <label asp-for="XRay.Description">
+                            Описание
+                        </label>
+
+                        <textarea asp-for="XRay.Description"
+                                  class="admin-form-input admin-form-textarea"
+                                  rows="4">
+                        </textarea>
+
+                        <span asp-validation-for="XRay.Description"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Изображение -->
+                    <div class="admin-form-field admin-form-field-full">
+
+                        <label asp-for="XRay.Image">
+                            Изображение
+                        </label>
+
+
+                        @if (!string.IsNullOrEmpty(Model.XRay.Image))
+                        {
+                            <div class="admin-current-image">
+
+                                <div class="admin-current-image-preview">
+
+                                    <img src="@Model.XRay.Image"
+                                         alt="@Model.XRay.Name" />
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Текущее изображение
+                                    </strong>
+
+                                    <span>
+                                        Ниже можно изменить путь к изображению.
+                                    </span>
+
+                                </div>
+
+                            </div>
+                        }
+
+
+                        <input asp-for="XRay.Image"
+                               class="admin-form-input" />
+
+                        <span asp-validation-for="XRay.Image"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Кнопки -->
+                <div class="admin-form-actions">
+
+                    <a asp-page="./Index"
+                       class="cart-secondary-button">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Назад к моделям
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="cart-primary-button">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Сохранить изменения
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
-@section Scripts {
+
+@section Scripts
+{
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }

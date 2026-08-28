@@ -1,68 +1,147 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - Turochkin50321.UI</title>
+
     <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/lib/font-awesome/css/all.min.css" />
-    <link rel="stylesheet" href="~/Turochkin50321.UI.styles.css" asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/lib/font-awesome/css/all.min.css" />
+
+    <link rel="stylesheet"
+          href="~/Turochkin50321.UI.styles.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/theme.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/home.css"
+          asp-append-version="true" />
 </head>
+
 <body>
 
-	<header>
-		<div class="container">
-			<!-- Панель навигации -->
-			<nav class="navbar navbar-expand-md navbar-dark bg-dark">
-				<!-- меню сайта -->
-				<partial name="_MenuPartial"/>
-				<!-- меню сайта - конец -->
-				<!-- Информация пользователя -->
-				<partial name="_UserInfoPartial"/>
-				<!-- Информация пользователя - конец -->
-			</nav> <!-- Панель навигации - конец -->
-		</div><!-- container - конец -->
-	</header><!-- header - конец -->
+    <!-- ШАПКА -->
+    <header class="site-header">
 
-	<main class="container">
-		@RenderBody()
-	</main>
+        <div class="container-fluid px-4">
 
-	<footer>
-		<div class="container">
-			<div class="navbar navbar-dark navbar-expand-md bg-dark">
-				<div class="navbar-nav ms-auto">
+            <nav class="navbar navbar-expand-md navbar-dark site-navbar">
 
-					<a class="nav-item nav-link" href="http://www.facebook.com">
-						<i class="fa-brands fa-facebook-f fa-2x"></i>
-					</a>
+                <!-- Логотип + основное меню -->
+                <div class="d-flex align-items-center">
 
-					<a class="nav-item nav-link" href="http://www.vk.com">
-						<i class="fa-brands fa-vk fa-2x"></i>
-					</a>
+                    <partial name="_MenuPartial" />
 
-					<a class="nav-item nav-link" href="http://www.twitter.com">
-						<i class="fa-brands fa-twitter fa-2x"></i>
-					</a>
+                </div>
 
-					<a class="nav-item nav-link" href="http://www.instagram.com">
-						<i class="fa-brands fa-instagram fa-2x"></i>
-					</a>
+                <!-- Корзина + пользователь -->
+                <div class="ms-auto d-flex align-items-center">
 
-					<a class="nav-item nav-link" href="http://www.youtube.com">
-						<i class="fa-brands fa-youtube fa-2x"></i>
-					</a>
+                    <partial name="_UserInfoPartial" />
 
-				</div>
-			</div>
-		</div>
-	</footer>
+                </div>
 
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ОСНОВНОЕ СОДЕРЖИМОЕ -->
+    <main class="site-main">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+
+    <!-- ФУТЕР -->
+    <footer class="site-footer mt-5">
+
+        <div class="container-fluid px-4">
+
+            <div class="footer-main">
+
+                <div class="footer-brand-block">
+
+                    <div class="footer-brand">
+                        Turochkin50321
+                    </div>
+
+                    <div class="footer-description">
+                        Программное средство управления медицинским
+                        рентгеновским оборудованием
+                    </div>
+
+                </div>
+
+
+                <div class="footer-navigation">
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="footer-link">
+                        Главная
+                    </a>
+
+                    <a asp-controller="Product"
+                       asp-action="Index"
+                       class="footer-link">
+                        Каталог
+                    </a>
+
+                    @if (User.Identity?.IsAuthenticated == true &&
+                                        User.IsInRole("admin"))
+                    {
+                        <a asp-area="Admin"
+                           asp-page="/Index"
+                           class="footer-link">
+                            Администрирование
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <div>
+                    © @DateTime.Now.Year Turochkin50321
+                </div>
+
+                <div class="footer-tech">
+                    ASP.NET Core • Entity Framework Core • SQLite
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

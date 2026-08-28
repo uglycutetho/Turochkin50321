@@ -5,15 +5,26 @@
     ViewData["Title"] = "Редактирование технического обслуживания";
 }
 
-<div class="container py-4">
+<div class="maintenance-page">
 
-    <div class="mb-4">
-        <h1>Редактирование технического обслуживания</h1>
+    <!-- Заголовок -->
+    <div class="admin-form-header">
 
-        <p class="text-muted mb-0">
-            Изменение сведений о проведённом техническом обслуживании
+        <div class="section-kicker">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            Жизненный цикл оборудования
+        </div>
+
+        <h1 class="admin-form-title">
+            Редактирование технического обслуживания
+        </h1>
+
+        <p class="admin-form-description">
+            Изменение сведений о проведённом техническом обслуживании.
         </p>
+
     </div>
+
 
     @if (!string.IsNullOrEmpty(Model.ErrorMessage))
     {
@@ -22,52 +33,79 @@
         </div>
     }
 
+
     <div class="row g-4">
 
-        <!-- Информация об аппарате -->
+        <!-- ОБОРУДОВАНИЕ -->
         <div class="col-lg-4">
 
-            <div class="card shadow-sm">
+            <div class="maintenance-equipment-card">
 
-                @if (!string.IsNullOrEmpty(Model.Equipment.EquipmentModel?.Image))
-                {
-                    <img src="@Model.Equipment.EquipmentModel.Image"
-                         class="card-img-top"
-                         style="max-height:220px; object-fit:contain;"
-                         alt="Изображение оборудования" />
-                }
+                <div class="maintenance-equipment-image">
 
-                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(Model.Equipment.EquipmentModel?.Image))
+                    {
+                        <img src="@Model.Equipment.EquipmentModel.Image"
+                             alt="@Model.Equipment.EquipmentModel?.Name" />
+                    }
+                    else
+                    {
+                        <div class="maintenance-image-empty">
+                            <i class="fa-regular fa-image"></i>
+                            <span>Изображение отсутствует</span>
+                        </div>
+                    }
 
-                    <h5 class="card-title">
+                </div>
+
+
+                <div class="maintenance-equipment-body">
+
+                    <div class="maintenance-equipment-label">
+                        ОБОРУДОВАНИЕ
+                    </div>
+
+                    <h4>
                         @(Model.Equipment.EquipmentModel?.Name
                                                 ?? "Модель не указана")
-                    </h5>
+                    </h4>
 
-                    <div class="mb-2">
-                        <strong>Инвентарный номер:</strong><br />
-                        @Model.Equipment.InventoryNumber
-                    </div>
 
-                    <div class="mb-2">
-                        <strong>Серийный номер:</strong><br />
-                        @Model.Equipment.SerialNumber
-                    </div>
+                    <div class="maintenance-equipment-info">
 
-                    <div class="mb-2">
-                        <strong>Производитель:</strong><br />
-                        @(Model.Equipment.EquipmentModel?
-                                                .ManufacturerEntity?.Name
-                                                ?? "Не указан")
-                    </div>
+                        <div class="maintenance-info-item">
+                            <span>Инвентарный номер</span>
+                            <strong>@Model.Equipment.InventoryNumber</strong>
+                        </div>
 
-                    <div>
-                        <strong>Текущий статус:</strong><br />
+                        <div class="maintenance-info-item">
+                            <span>Серийный номер</span>
+                            <strong>@Model.Equipment.SerialNumber</strong>
+                        </div>
 
-                        <span class="badge bg-success">
-                            @(Model.Equipment.EquipmentStatus?.Name
-                                                        ?? "Не указан")
-                        </span>
+                        <div class="maintenance-info-item">
+
+                            <span>Производитель</span>
+
+                            <strong>
+                                @(Model.Equipment.EquipmentModel?
+                                                                .ManufacturerEntity?.Name
+                                                                ?? "Не указан")
+                            </strong>
+
+                        </div>
+
+                        <div class="maintenance-info-item">
+
+                            <span>Текущий статус</span>
+
+                            <strong>
+                                @(Model.Equipment.EquipmentStatus?.Name
+                                                                ?? "Не указан")
+                            </strong>
+
+                        </div>
+
                     </div>
 
                 </div>
@@ -77,18 +115,33 @@
         </div>
 
 
-        <!-- Форма редактирования -->
+        <!-- ФОРМА -->
         <div class="col-lg-8">
 
-            <div class="card shadow-sm">
+            <div class="maintenance-form-card">
 
-                <div class="card-header">
-                    <h5 class="mb-0">
-                        Сведения о техническом обслуживании
-                    </h5>
+                <div class="maintenance-form-header">
+
+                    <div class="maintenance-form-icon">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Сведения о техническом обслуживании
+                        </h4>
+
+                        <p>
+                            Измените необходимые сведения о выполненных работах.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div class="card-body">
+
+                <div class="maintenance-form-body">
 
                     <form method="post">
 
@@ -102,135 +155,175 @@
                         <input type="hidden"
                                asp-for="MaintenanceRecord.EquipmentId" />
 
-                        <div class="mb-3">
-                            <label asp-for="MaintenanceRecord.MaintenanceDate"
-                                   class="form-label">
-                                Дата технического обслуживания
-                            </label>
 
-                            <input asp-for="MaintenanceRecord.MaintenanceDate"
-                                   type="date"
-                                   class="form-control" />
+                        <div class="admin-form-grid">
 
-                            <span asp-validation-for="MaintenanceRecord.MaintenanceDate"
-                                  class="text-danger">
-                            </span>
-                        </div>
+                            <!-- Дата ТО -->
+                            <div class="admin-form-field">
 
-                        <div class="mb-3">
-                            <label asp-for="MaintenanceRecord.MaintenanceType"
-                                   class="form-label">
-                                Вид технического обслуживания
-                            </label>
+                                <label asp-for="MaintenanceRecord.MaintenanceDate">
+                                    Дата технического обслуживания
+                                </label>
 
-                            <select asp-for="MaintenanceRecord.MaintenanceType"
-                                    asp-items="Model.MaintenanceTypes"
-                                    class="form-select">
+                                <input asp-for="MaintenanceRecord.MaintenanceDate"
+                                       type="date"
+                                       class="admin-form-input" />
 
-                                <option value="">Выберите вид ТО</option>
+                                <span asp-validation-for="MaintenanceRecord.MaintenanceDate"
+                                      class="text-danger">
+                                </span>
 
-                            </select>
-
-                            <span asp-validation-for="MaintenanceRecord.MaintenanceType"
-                                  class="text-danger">
-                            </span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="MaintenanceRecord.Description"
-                                   class="form-label">
-                                Выполненные работы
-                            </label>
-
-                            <textarea asp-for="MaintenanceRecord.Description"
-                                      class="form-control"
-                                      rows="4"></textarea>
-
-                            <span asp-validation-for="MaintenanceRecord.Description"
-                                  class="text-danger">
-                            </span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="MaintenanceRecord.Result"
-                                   class="form-label">
-                                Результат
-                            </label>
-
-                            <select asp-for="MaintenanceRecord.Result"
-                                    asp-items="Model.MaintenanceResults"
-                                    class="form-select">
-
-                                <option value="">Выберите результат</option>
-
-                            </select>
-
-                            <span asp-validation-for="MaintenanceRecord.Result"
-                                  class="text-danger">
-                            </span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="MaintenanceRecord.NextMaintenanceDate"
-                                   class="form-label">
-                                Дата следующего ТО
-                            </label>
-
-                            <input asp-for="MaintenanceRecord.NextMaintenanceDate"
-                                   type="date"
-                                   class="form-control" />
-
-                            <div class="form-text">
-                                Для полугодового ТО дата следующего обслуживания
-                                автоматически назначается через 6 месяцев,
-                                если поле оставить пустым.
                             </div>
+
+
+                            <!-- Вид ТО -->
+                            <div class="admin-form-field">
+
+                                <label asp-for="MaintenanceRecord.MaintenanceType">
+                                    Вид технического обслуживания
+                                </label>
+
+                                <select asp-for="MaintenanceRecord.MaintenanceType"
+                                        asp-items="Model.MaintenanceTypes"
+                                        class="admin-form-input">
+
+                                    <option value="">
+                                        Выберите вид ТО
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="MaintenanceRecord.MaintenanceType"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- Работы -->
+                            <div class="admin-form-field admin-form-field-full">
+
+                                <label asp-for="MaintenanceRecord.Description">
+                                    Выполненные работы
+                                </label>
+
+                                <textarea asp-for="MaintenanceRecord.Description"
+                                          class="admin-form-input admin-form-textarea"
+                                          rows="4"></textarea>
+
+                                <span asp-validation-for="MaintenanceRecord.Description"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- Результат -->
+                            <div class="admin-form-field">
+
+                                <label asp-for="MaintenanceRecord.Result">
+                                    Результат
+                                </label>
+
+                                <select asp-for="MaintenanceRecord.Result"
+                                        asp-items="Model.MaintenanceResults"
+                                        class="admin-form-input">
+
+                                    <option value="">
+                                        Выберите результат
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="MaintenanceRecord.Result"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- Следующее ТО -->
+                            <div class="admin-form-field">
+
+                                <label asp-for="MaintenanceRecord.NextMaintenanceDate">
+                                    Дата следующего ТО
+                                </label>
+
+                                <input asp-for="MaintenanceRecord.NextMaintenanceDate"
+                                       type="date"
+                                       class="admin-form-input" />
+
+                                <div class="admin-form-hint">
+                                    Для полугодового ТО дата следующего обслуживания
+                                    автоматически назначается через 6 месяцев,
+                                    если поле оставить пустым.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Специалист -->
+                            <div class="admin-form-field admin-form-field-full">
+
+                                <label asp-for="MaintenanceRecord.Technician">
+                                    Ответственный специалист
+                                </label>
+
+                                <input asp-for="MaintenanceRecord.Technician"
+                                       class="admin-form-input" />
+
+                            </div>
+
+
+                            <!-- Примечание -->
+                            <div class="admin-form-field admin-form-field-full">
+
+                                <label asp-for="MaintenanceRecord.Notes">
+                                    Примечание
+                                </label>
+
+                                <textarea asp-for="MaintenanceRecord.Notes"
+                                          class="admin-form-input admin-form-textarea"
+                                          rows="3"></textarea>
+
+                            </div>
+
                         </div>
 
-                        <div class="mb-3">
-                            <label asp-for="MaintenanceRecord.Technician"
-                                   class="form-label">
-                                Ответственный специалист
-                            </label>
 
-                            <input asp-for="MaintenanceRecord.Technician"
-                                   class="form-control" />
-                        </div>
+                        <div class="maintenance-edit-actions">
 
-                        <div class="mb-3">
-                            <label asp-for="MaintenanceRecord.Notes"
-                                   class="form-label">
-                                Примечание
-                            </label>
-
-                            <textarea asp-for="MaintenanceRecord.Notes"
-                                      class="form-control"
-                                      rows="3"></textarea>
-                        </div>
-
-                        <div class="mt-4 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
-
-                            <div>
-                                <button type="submit"
-                                        class="btn btn-primary">
-                                    <i class="fa-solid fa-floppy-disk"></i>
-                                    Сохранить изменения
-                                </button>
+                            <div class="maintenance-main-actions">
 
                                 <a asp-page="/Equipment/Details"
                                    asp-route-id="@Model.Equipment.Id"
-                                   class="btn btn-secondary ms-2">
+                                   class="cart-secondary-button">
+
                                     <i class="fa-solid fa-arrow-left"></i>
                                     Назад к карточке
+
                                 </a>
+
+
+                                <button type="submit"
+                                        class="cart-primary-button">
+
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Сохранить изменения
+
+                                </button>
+
                             </div>
+
 
                             <button type="submit"
                                     asp-page-handler="Delete"
-                                    class="btn btn-outline-danger"
+                                    class="maintenance-delete-button"
                                     onclick="return confirm('Удалить эту запись технического обслуживания? Связанное событие также будет удалено из истории жизненного цикла.');">
+
                                 <i class="fa-regular fa-trash-can"></i>
                                 Удалить запись ТО
+
                             </button>
 
                         </div>
@@ -247,7 +340,9 @@
 
 </div>
 
-@section Scripts {
+
+@section Scripts
+{
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }

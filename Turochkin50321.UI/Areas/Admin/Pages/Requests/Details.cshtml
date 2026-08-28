@@ -1,0 +1,325 @@
+﻿@page "{id:int}"
+@model Turochkin50321.UI.Areas.Admin.Pages.Requests.DetailsModel
+
+@{
+    ViewData["Title"] = "Заявка";
+}
+
+<div class="request-details-page">
+
+    <div class="request-details-header">
+
+        <div>
+
+            <div class="section-kicker">
+                <i class="fa-solid fa-file-signature"></i>
+                Заявки пользователей
+            </div>
+
+            <h1>
+                Заявка #@Model.RequestData.Id
+            </h1>
+
+            <p>
+                @Model.RequestData.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+            </p>
+
+        </div>
+
+        <a asp-page="./Index"
+           class="cart-secondary-button">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Назад к заявкам
+
+        </a>
+
+    </div>
+
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="admin-message admin-message-error mb-4">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            @Model.ErrorMessage
+
+        </div>
+    }
+
+
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+
+            <div class="request-details-card h-100">
+
+                <div class="request-details-card-header">
+
+                    <div class="request-details-icon">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Контактные данные
+                        </h4>
+
+                        <p>
+                            Информация для связи с заявителем
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="request-details-card-body">
+
+                    <div class="request-details-grid">
+
+                        <div class="request-details-item">
+
+                            <span>
+                                Организация
+                            </span>
+
+                            <strong>
+                                @Model.RequestData.Organization
+                            </strong>
+
+                        </div>
+
+
+                        <div class="request-details-item">
+
+                            <span>
+                                Контактное лицо
+                            </span>
+
+                            <strong>
+                                @Model.RequestData.ContactPerson
+                            </strong>
+
+                        </div>
+
+
+                        <div class="request-details-item">
+
+                            <span>
+                                Телефон
+                            </span>
+
+                            <strong>
+                                @Model.RequestData.Phone
+                            </strong>
+
+                        </div>
+
+
+                        <div class="request-details-item">
+
+                            <span>
+                                E-mail
+                            </span>
+
+                            <strong>
+                                @Model.RequestData.Email
+                            </strong>
+
+                        </div>
+
+
+                        <div class="request-details-item request-details-item-full">
+
+                            <span>
+                                Комментарий
+                            </span>
+
+                            <strong>
+                                @(string.IsNullOrWhiteSpace(Model.RequestData.Comment)
+                                                                ? "Комментарий отсутствует."
+                                                                : Model.RequestData.Comment)
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-5">
+
+            <div class="request-details-card h-100">
+
+                <div class="request-details-card-header">
+
+                    <div class="request-details-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Состояние заявки
+                        </h4>
+
+                        <p>
+                            Текущая информация по обращению
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="request-details-card-body">
+
+                    @{
+                        var statusClass =
+                        Model.RequestData.Status switch
+                        {
+                            "Новая" => "request-status-new",
+                            "В обработке" => "request-status-processing",
+                            "Одобрена" => "request-status-approved",
+                            "Отклонена" => "request-status-rejected",
+                            "Закрыта" => "request-status-closed",
+                            _ => "request-status-default"
+                        };
+                    }
+
+                    <div class="request-status-block">
+
+                        <span>
+                            Статус
+                        </span>
+
+                        <div>
+                            <span class="request-status @statusClass">
+                                @Model.RequestData.Status
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="request-status-block">
+
+                        <span>
+                            Пользователь
+                        </span>
+
+                        <strong>
+                            @(Model.RequestData.UserEmail ?? "Не указан")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="request-details-card mt-4">
+
+        <div class="request-details-card-header">
+
+            <div class="request-details-icon">
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+
+            <div>
+
+                <h4>
+                    Выбранное оборудование
+                </h4>
+
+                <p>
+                    Состав пользовательской заявки
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="request-details-card-body">
+
+            @if (Model.RequestData.Items.Any())
+            {
+                <table class="request-items-table">
+
+                    <thead>
+                        <tr>
+                            <th>Модель</th>
+                            <th class="text-center">Количество</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model.RequestData.Items)
+                        {
+                            <tr>
+
+                                <td>
+                                    @item.EquipmentModelName
+                                </td>
+
+                                <td class="text-center">
+                                    @item.Quantity
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+            }
+            else
+            {
+                <div class="text-muted">
+                    Оборудование в заявке отсутствует.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    @if (Model.RequestData.Status != "Закрыта")
+    {
+        <div class="request-close-actions">
+
+            <form method="post"
+                  asp-page-handler="Close"
+                  asp-route-id="@Model.RequestData.Id"
+                  onsubmit="return confirm('Закрыть эту заявку?');">
+
+                <button type="submit"
+                        class="request-close-button">
+
+                    <i class="fa-solid fa-check"></i>
+                    Закрыть заявку
+
+                </button>
+
+            </form>
+
+        </div>
+    }
+
+</div>

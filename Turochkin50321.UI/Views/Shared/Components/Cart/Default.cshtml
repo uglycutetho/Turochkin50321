@@ -1,8 +1,41 @@
 ﻿@using Turochkin50321.Domain.Models
 @model Cart
 
-<a asp-controller="Cart" asp-action="Index" class="navbar-text ms-auto">
-    power: @Model.TotalCalories 
-    <i class="fa-solid fa-cart-shopping"></i>
-    (@Model.Count)
+<a asp-controller="Cart"
+   asp-action="Index"
+   class="header-cart-link"
+   title="Корзина">
+
+    <span class="header-cart-icon">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        @if (Model.Count > 0)
+        {
+            <span class="header-cart-badge">
+                @Model.Count
+            </span>
+        }
+
+    </span>
+
+    <span class="header-cart-text">
+
+        <span class="header-cart-title">
+            Корзина
+        </span>
+
+        <span class="header-cart-count">
+            @if (Model.Count == 0)
+            {
+                <text>Пусто</text>
+            }
+            else
+            {
+                <text>@Model.Count поз.</text>
+            }
+        </span>
+
+    </span>
+
 </a>

@@ -13,12 +13,49 @@
 
 
 
-<a class="navbar-brand" asp-action="index" asp-controller="home" )>WebT50321</a>
+<a class="navbar-brand d-flex align-items-center gap-2"
+   asp-action="index"
+   asp-controller="home">
+
+	<img src="~/images/logo.png"
+		 alt="Логотип"
+		 class="site-logo" />
+
+	<span class="site-brand-text">
+		Turochkin50321
+	</span>
+
+</a>
 <div class="navbar-nav">
-	<a class="nav-item nav-link @(controller=="home"? "active":"") "
-		asp-action="index" asp-controller="home">Главная</a>
-	<a class="nav-item nav-link @(controller == "product" ? "active" : "") "
-		asp-action="index"asp-controller="product">Каталог</a>
-	<a class="nav-item nav-link @(area == "admin" ? "active" : "") "
-		asp-area="Admin" asp-page="/Index">Администрирование</a>
+	<a class="nav-item nav-link @(controller == "home" ? "active" : "")"
+		asp-action="index"
+		asp-controller="home">
+
+		<i class="fa-solid fa-house me-2"></i>
+		Главная
+
+	</a>
+
+	<a class="nav-item nav-link @(controller == "product" ? "active" : "")"
+	   asp-action="index"
+	   asp-controller="product">
+
+		<i class="fa-solid fa-cube me-2"></i>
+		Каталог
+
+	</a>
+
+	@if (User.Identity?.IsAuthenticated == true &&
+		User.IsInRole("admin"))
+	{
+		<a class="nav-item nav-link @(area == "admin" ? "active" : "")"
+		   asp-area="Admin"
+		   asp-page="/Index">
+
+			<i class="fa-solid fa-desktop me-2"></i>
+			Администрирование
+
+		</a>
+	}
+	}
 </div>

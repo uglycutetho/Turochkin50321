@@ -5,63 +5,166 @@
     ViewData["Title"] = "Удаление модели оборудования";
 }
 
-<h1>Удаление модели оборудования</h1>
+<div class="admin-form-page">
 
-<h3>Вы уверены, что хотите удалить эту модель?</h3>
+    <div class="admin-form-header">
 
-<div>
-    <h4>@Model.XRay.Name</h4>
-    <hr />
+        <div class="section-kicker">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Каталог моделей
+        </div>
 
-    <dl class="row">
+        <h1 class="admin-form-title">
+            Удаление модели оборудования
+        </h1>
 
-        <dt class="col-sm-2">Название</dt>
-        <dd class="col-sm-10">
-            @Model.XRay.Name
-        </dd>
+        <p class="admin-form-description">
+            Проверьте данные перед окончательным удалением модели.
+        </p>
 
-        <dt class="col-sm-2">Описание</dt>
-        <dd class="col-sm-10">
-            @Model.XRay.Description
-        </dd>
+    </div>
 
-        <dt class="col-sm-2">Производитель</dt>
-        <dd class="col-sm-10">
-            @(Model.XRay.ManufacturerEntity?.Name ?? "Не указан")
-        </dd>
 
-        <dt class="col-sm-2">Мощность</dt>
-        <dd class="col-sm-10">
-            @Model.XRay.Power кВт
-        </dd>
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="admin-message admin-message-error mb-4">
 
-        <dt class="col-sm-2">Изображение</dt>
-        <dd class="col-sm-10">
-            <img src="@Model.XRay.Image"
-                 class="img-thumbnail"
-                 style="max-height:120px;"
-                 alt="Изображение оборудования" />
-        </dd>
+            <i class="fa-solid fa-circle-exclamation"></i>
 
-        <dt class="col-sm-2">Категория</dt>
-        <dd class="col-sm-10">
-            @(Model.XRay.Category?.Name ?? "Не указана")
-        </dd>
+            @Model.ErrorMessage
 
-    </dl>
+        </div>
+    }
 
-    <form method="post">
 
-        <input type="hidden" asp-for="XRay.Id" />
+    <div class="admin-delete-warning">
 
-        <input type="submit"
-               value="Удалить"
-               class="btn btn-danger" />
+        <div class="admin-delete-warning-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
 
-        <a asp-page="./Index"
-           class="btn btn-secondary ms-2">
-            Вернуться к списку
-        </a>
+        <div>
 
-    </form>
+            <strong>
+                Вы уверены, что хотите удалить эту модель?
+            </strong>
+
+            <p>
+                Удаление модели является необратимой операцией.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="model-details-card">
+
+        <div class="model-details-image">
+
+            @if (!string.IsNullOrEmpty(Model.XRay.Image))
+            {
+                <img src="@Model.XRay.Image"
+                     alt="@Model.XRay.Name" />
+            }
+            else
+            {
+                <div class="model-details-image-empty">
+                    <i class="fa-solid fa-image"></i>
+                    <span>Изображение отсутствует</span>
+                </div>
+            }
+
+        </div>
+
+
+        <div class="model-details-content">
+
+            <h2>
+                @Model.XRay.Name
+            </h2>
+
+            <p class="model-details-description">
+                @Model.XRay.Description
+            </p>
+
+
+            <div class="model-details-grid">
+
+                <div class="model-details-item">
+
+                    <span>
+                        Производитель
+                    </span>
+
+                    <strong>
+                        @(Model.XRay.ManufacturerEntity?.Name ?? "Не указан")
+                    </strong>
+
+                </div>
+
+
+                <div class="model-details-item">
+
+                    <span>
+                        Категория
+                    </span>
+
+                    <strong>
+                        @(Model.XRay.Category?.Name ?? "Не указана")
+                    </strong>
+
+                </div>
+
+
+                <div class="model-details-item">
+
+                    <span>
+                        Мощность
+                    </span>
+
+                    <strong>
+                        @Model.XRay.Power кВт
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <form method="post"
+                  asp-route-id="@Model.XRay.Id">
+
+                <input type="hidden"
+                       asp-for="XRay.Id" />
+
+
+                <div class="model-details-actions">
+
+                    <a asp-page="./Index"
+                       class="cart-secondary-button">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Вернуться к списку
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="admin-delete-button"
+                            onclick="return confirm('Удалить модель оборудования безвозвратно?');">
+
+                        <i class="fa-regular fa-trash-can"></i>
+                        Удалить модель
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>

@@ -374,17 +374,54 @@ public class EquipmentsController : ControllerBase
             return NotFound();
         }
 
-        // Если у оборудования уже есть история жизненного цикла,
-        // физическое удаление запрещаем
-        var hasLifecycleEvents =
-            await _context.LifecycleEvents
-                .AnyAsync(e => e.EquipmentId == id);
+        // Проверяем наличие технического обслуживания
+        var hasMaintenance =
+            await _context.MaintenanceRecords
+                .AnyAsync(m => m.EquipmentId == id);
 
-        if (hasLifecycleEvents)
+        if (hasMaintenance)
+        {
+            return Conflict(
+                "Нельзя удалить оборудование, для которого уже зарегистрировано техническое обслуживание.");
+        }
+
+        // Проверяем наличие ремонтов
+        var hasRepairs =
+            await _context.RepairRecords
+                .AnyAsync(r => r.EquipmentId == id);
+
+        if (hasRepairs)
+        {
+            return Conflict(
+                "Нельзя удалить оборудование, для которого уже зарегистрированы ремонты.");
+        }
+
+        // Получаем всю историю жизненного цикла
+        var lifecycleEvents =
+            await _context.LifecycleEvents
+                .Where(e => e.EquipmentId == id)
+                .OrderBy(e => e.EventDate)
+                .ThenBy(e => e.Id)
+                .ToListAsync();
+
+        // Разрешаем удаление только если история отсутствует
+        // или содержит только первоначальную регистрацию
+        var significantEvents = lifecycleEvents
+            .Where(e =>
+                e.EventType != "Регистрация")
+            .ToList();
+
+        if (significantEvents.Any())
         {
             return Conflict(
                 "Нельзя удалить оборудование, для которого уже существует история жизненного цикла. " +
                 "Для завершения эксплуатации используйте соответствующий статус.");
+        }
+
+        // Удаляем первоначальное событие регистрации
+        if (lifecycleEvents.Any())
+        {
+            _context.LifecycleEvents.RemoveRange(lifecycleEvents);
         }
 
         _context.Equipments.Remove(equipment);

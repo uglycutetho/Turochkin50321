@@ -5,80 +5,372 @@
     ViewData["Title"] = "Редактирование ремонта";
 }
 
-<div class="container py-4">
+<div class="repair-page">
 
-    <div class="mb-4">
-        <h1 class="mb-1">
+    <!-- Заголовок -->
+    <div class="admin-form-header">
+
+        <div class="section-kicker">
+            <i class="fa-solid fa-hammer"></i>
+            Жизненный цикл оборудования
+        </div>
+
+        <h1 class="admin-form-title">
             Редактирование ремонта
         </h1>
 
-        <div class="text-muted">
-            Изменение сведений о ремонте оборудования
-        </div>
+        <p class="admin-form-description">
+            Изменение сведений о ремонте оборудования.
+        </p>
+
     </div>
+
 
     @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
     {
-        <div class="alert alert-danger">
-            <i class="fa-solid fa-circle-exclamation me-2"></i>
+        <div class="admin-message admin-message-error mb-4">
+
+            <i class="fa-solid fa-circle-exclamation"></i>
+
             @Model.ErrorMessage
+
         </div>
     }
 
-    <!-- Оборудование -->
-    <div class="card shadow-sm mb-4">
 
-        <div class="card-header">
-            <h5 class="mb-0">
-                <i class="fa-solid fa-x-ray me-2"></i>
-                Оборудование
-            </h5>
+    <div class="row g-4">
+
+        <!-- ОБОРУДОВАНИЕ -->
+        <div class="col-lg-4">
+
+            <div class="repair-equipment-card">
+
+                <div class="repair-equipment-header">
+
+                    <div class="repair-equipment-icon">
+                        <i class="fa-solid fa-x-ray"></i>
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Оборудование
+                        </span>
+
+                        <h4>
+                            @(Model.Equipment.EquipmentModel?.Name
+                                                        ?? "Модель не указана")
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="repair-equipment-body">
+
+                    <div class="repair-info-item">
+
+                        <span>
+                            Инвентарный номер
+                        </span>
+
+                        <strong>
+                            @Model.Equipment.InventoryNumber
+                        </strong>
+
+                    </div>
+
+
+                    <div class="repair-info-item">
+
+                        <span>
+                            Серийный номер
+                        </span>
+
+                        <strong>
+                            @Model.Equipment.SerialNumber
+                        </strong>
+
+                    </div>
+
+
+                    <div class="repair-info-item">
+
+                        <span>
+                            Текущий статус
+                        </span>
+
+                        <strong>
+                            @(Model.Equipment.EquipmentStatus?.Name
+                                                        ?? "Не указан")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="card-body">
 
-            <div class="row">
+        <!-- ФОРМА -->
+        <div class="col-lg-8">
 
-                <div class="col-md-6 mb-3">
-                    <div class="text-muted">
-                        Модель
+            <div class="repair-form-card">
+
+                <div class="repair-form-header">
+
+                    <div class="repair-form-icon">
+                        <i class="fa-solid fa-pen-to-square"></i>
                     </div>
 
-                    <strong>
-                        @(Model.Equipment.EquipmentModel?.Name
-                                                ?? "Не указана")
-                    </strong>
+                    <div>
+
+                        <h4>
+                            Сведения о ремонте
+                        </h4>
+
+                        <p>
+                            Измените сведения о ремонтных работах
+                            или завершите ремонт.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <div class="text-muted">
-                        Инвентарный номер
-                    </div>
 
-                    <strong>
-                        @Model.Equipment.InventoryNumber
-                    </strong>
-                </div>
+                <div class="repair-form-body">
 
-                <div class="col-md-6">
-                    <div class="text-muted">
-                        Серийный номер
-                    </div>
+                    <form method="post">
 
-                    <strong>
-                        @Model.Equipment.SerialNumber
-                    </strong>
-                </div>
+                        <input type="hidden"
+                               asp-for="RepairRecord.Id" />
 
-                <div class="col-md-6">
-                    <div class="text-muted">
-                        Текущий статус
-                    </div>
+                        <input type="hidden"
+                               asp-for="RepairRecord.EquipmentId" />
 
-                    <span class="badge bg-success">
-                        @(Model.Equipment.EquipmentStatus?.Name
-                                                ?? "Не указан")
-                    </span>
+                        <input type="hidden"
+                               asp-for="RepairRecord.PreviousEquipmentStatusId" />
+
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+
+                        <div class="admin-form-grid">
+
+                            <!-- Начало -->
+                            <div class="admin-form-field">
+
+                                <label asp-for="RepairRecord.RepairDate">
+                                    Дата начала ремонта
+                                </label>
+
+                                <input asp-for="RepairRecord.RepairDate"
+                                       type="date"
+                                       class="admin-form-input" />
+
+                            </div>
+
+
+                            <!-- Тип -->
+                            <div class="admin-form-field">
+
+                                <label asp-for="RepairRecord.RepairType">
+                                    Вид ремонта
+                                </label>
+
+                                <select asp-for="RepairRecord.RepairType"
+                                        asp-items="Model.RepairTypes"
+                                        class="admin-form-input">
+
+                                    <option value="">
+                                        Выберите вид ремонта
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Неисправность -->
+                            <div class="admin-form-field admin-form-field-full">
+
+                                <label asp-for="RepairRecord.Description">
+                                    Описание неисправности
+                                </label>
+
+                                <textarea asp-for="RepairRecord.Description"
+                                          class="admin-form-input admin-form-textarea"
+                                          rows="3">
+                                </textarea>
+
+                            </div>
+
+
+                            <!-- Работы -->
+                            <div class="admin-form-field admin-form-field-full">
+
+                                <label asp-for="RepairRecord.WorkPerformed">
+                                    Выполненные работы
+                                </label>
+
+                                <textarea asp-for="RepairRecord.WorkPerformed"
+                                          class="admin-form-input admin-form-textarea"
+                                          rows="3"
+                                          placeholder="Опишите выполненные ремонтные работы">
+                                </textarea>
+
+                            </div>
+
+
+                            <!-- Результат -->
+                            <div class="admin-form-field">
+
+                                <label asp-for="RepairRecord.Result">
+                                    Результат ремонта
+                                </label>
+
+                                <select asp-for="RepairRecord.Result"
+                                        asp-items="Model.RepairResults"
+                                        class="admin-form-input">
+                                </select>
+
+                            </div>
+
+
+                            <!-- Завершение -->
+                            <div class="admin-form-field">
+
+                                <label asp-for="RepairRecord.CompletionDate">
+                                    Дата завершения ремонта
+                                </label>
+
+                                <input asp-for="RepairRecord.CompletionDate"
+                                       type="date"
+                                       class="admin-form-input" />
+
+                                <div class="admin-form-hint">
+                                    Если выбрать «Завершён успешно» и оставить
+                                    дату пустой, система установит текущую дату.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Специалист -->
+                            <div class="admin-form-field">
+
+                                <label asp-for="RepairRecord.Technician">
+                                    Ответственный специалист
+                                </label>
+
+                                <input asp-for="RepairRecord.Technician"
+                                       class="admin-form-input" />
+
+                            </div>
+
+
+                            <!-- Стоимость -->
+                            <div class="admin-form-field">
+
+                                <label asp-for="RepairRecord.Cost">
+                                    Стоимость ремонта
+                                </label>
+
+                                <div class="repair-cost-field">
+
+                                    <input asp-for="RepairRecord.Cost"
+                                           type="number"
+                                           step="0.01"
+                                           min="0"
+                                           class="admin-form-input" />
+
+                                    <span>
+                                        руб.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Примечания -->
+                            <div class="admin-form-field admin-form-field-full">
+
+                                <label asp-for="RepairRecord.Notes">
+                                    Примечания
+                                </label>
+
+                                <textarea asp-for="RepairRecord.Notes"
+                                          class="admin-form-input admin-form-textarea"
+                                          rows="3">
+                                </textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        @if (Model.RepairRecord.Result == "В процессе")
+                        {
+                            <div class="repair-warning-message">
+
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                <div>
+                                    Оборудование находится в ремонте.
+                                    При успешном завершении система автоматически
+                                    вернёт его в статус, который был до начала ремонта.
+                                </div>
+
+                            </div>
+                        }
+
+
+                        <div class="repair-edit-actions">
+
+                            <div class="repair-main-actions">
+
+                                <a asp-page="/Equipment/Details"
+                                   asp-route-id="@Model.Equipment.Id"
+                                   class="cart-secondary-button">
+
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                    Назад к карточке
+
+                                </a>
+
+
+                                <button type="submit"
+                                        class="cart-primary-button">
+
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Сохранить изменения
+
+                                </button>
+
+                            </div>
+
+
+                            <button type="submit"
+                                    asp-page-handler="Delete"
+                                    class="maintenance-delete-button"
+                                    onclick="return confirm('Удалить эту запись ремонта? Связанное событие также будет удалено из истории жизненного цикла.');">
+
+                                <i class="fa-regular fa-trash-can"></i>
+                                Удалить запись ремонта
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
                 </div>
 
             </div>
@@ -87,235 +379,8 @@
 
     </div>
 
-    <!-- Данные ремонта -->
-    <div class="card shadow-sm mb-4">
-
-        <div class="card-header">
-            <h5 class="mb-0">
-                <i class="fa-solid fa-hammer me-2"></i>
-                Сведения о ремонте
-            </h5>
-        </div>
-
-        <div class="card-body">
-
-            <form method="post">
-
-                <input type="hidden"
-                       asp-for="RepairRecord.Id" />
-
-                <input type="hidden"
-                       asp-for="RepairRecord.EquipmentId" />
-
-                <input type="hidden"
-                       asp-for="RepairRecord.PreviousEquipmentStatusId" />
-
-                <div asp-validation-summary="ModelOnly"
-                     class="text-danger mb-3">
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
-
-                        <label asp-for="RepairRecord.RepairDate"
-                               class="form-label">
-                            Дата начала ремонта
-                        </label>
-
-                        <input asp-for="RepairRecord.RepairDate"
-                               type="date"
-                               class="form-control" />
-
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-
-                        <label asp-for="RepairRecord.RepairType"
-                               class="form-label">
-                            Вид ремонта
-                        </label>
-
-                        <select asp-for="RepairRecord.RepairType"
-                                asp-items="Model.RepairTypes"
-                                class="form-select">
-
-                            <option value="">
-                                Выберите вид ремонта
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label asp-for="RepairRecord.Description"
-                           class="form-label">
-                        Описание неисправности
-                    </label>
-
-                    <textarea asp-for="RepairRecord.Description"
-                              class="form-control"
-                              rows="3"></textarea>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label asp-for="RepairRecord.WorkPerformed"
-                           class="form-label">
-                        Выполненные работы
-                    </label>
-
-                    <textarea asp-for="RepairRecord.WorkPerformed"
-                              class="form-control"
-                              rows="3"
-                              placeholder="Опишите выполненные ремонтные работы"></textarea>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
-
-                        <label asp-for="RepairRecord.Result"
-                               class="form-label">
-                            Результат ремонта
-                        </label>
-
-                        <select asp-for="RepairRecord.Result"
-                                asp-items="Model.RepairResults"
-                                class="form-select">
-                        </select>
-
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-
-                        <label asp-for="RepairRecord.CompletionDate"
-                               class="form-label">
-                            Дата завершения ремонта
-                        </label>
-
-                        <input asp-for="RepairRecord.CompletionDate"
-                               type="date"
-                               class="form-control" />
-
-                        <div class="form-text">
-                            Если выбрать «Завершён успешно» и оставить дату пустой,
-                            система подставит текущую дату автоматически.
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
-
-                        <label asp-for="RepairRecord.Technician"
-                               class="form-label">
-                            Ответственный специалист
-                        </label>
-
-                        <input asp-for="RepairRecord.Technician"
-                               class="form-control" />
-
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-
-                        <label asp-for="RepairRecord.Cost"
-                               class="form-label">
-                            Стоимость ремонта
-                        </label>
-
-                        <div class="input-group">
-                            <input asp-for="RepairRecord.Cost"
-                                   type="number"
-                                   step="0.01"
-                                   min="0"
-                                   class="form-control" />
-
-                            <span class="input-group-text">
-                                руб.
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label asp-for="RepairRecord.Notes"
-                           class="form-label">
-                        Примечания
-                    </label>
-
-                    <textarea asp-for="RepairRecord.Notes"
-                              class="form-control"
-                              rows="3"></textarea>
-
-                </div>
-
-                @if (Model.RepairRecord.Result == "В процессе")
-                {
-                    <div class="alert alert-warning">
-                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
-
-                        Оборудование находится в ремонте.
-                        При успешном завершении система автоматически
-                        вернёт его в статус, который был до начала ремонта.
-                    </div>
-                }
-
-                <div class="mt-4 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
-
-                    <div>
-
-                        <button type="submit"
-                                class="btn btn-primary">
-
-                            <i class="fa-solid fa-floppy-disk"></i>
-                            Сохранить изменения
-
-                        </button>
-
-                        <a asp-page="/Equipment/Details"
-                           asp-route-id="@Model.Equipment.Id"
-                           class="btn btn-secondary ms-2">
-
-                            <i class="fa-solid fa-arrow-left"></i>
-                            Назад к карточке
-
-                        </a>
-
-                    </div>
-
-                    <button type="submit"
-                            asp-page-handler="Delete"
-                            class="btn btn-outline-danger"
-                            onclick="return confirm('Удалить эту запись ремонта? Связанное событие также будет удалено из истории жизненного цикла.');">
-
-                        <i class="fa-regular fa-trash-can"></i>
-                        Удалить запись ремонта
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </div>
-
 </div>
+
 
 @section Scripts
 {

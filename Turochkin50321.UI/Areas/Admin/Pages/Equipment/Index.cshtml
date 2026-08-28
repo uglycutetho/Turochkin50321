@@ -5,237 +5,342 @@
     ViewData["Title"] = "Реестр оборудования";
 }
 
-<h1 class="mb-3">Реестр оборудования</h1>
+<div class="admin-list-page">
 
-<!-- Поиск и фильтрация -->
-<div class="card shadow-sm mb-4">
+    <!-- Заголовок -->
+    <div class="admin-list-header">
 
-    <div class="card-header">
-        <h5 class="mb-0">
-            <i class="fa-solid fa-filter me-2"></i>
-            Поиск и фильтрация
-        </h5>
+        <div>
+
+            <div class="section-kicker">
+                <i class="fa-solid fa-clipboard-list"></i>
+                Реестр
+            </div>
+
+            <h1 class="admin-list-title">
+                Реестр оборудования
+            </h1>
+
+            <p class="admin-list-description">
+                Учёт зарегистрированных экземпляров медицинского
+                рентгеновского оборудования.
+            </p>
+
+        </div>
+
+
+        <a asp-page="./Create"
+           class="admin-primary-action">
+
+            <i class="fa-solid fa-plus"></i>
+            Добавить аппарат
+
+        </a>
+
     </div>
 
-    <div class="card-body">
 
-        <form method="get">
+    <!-- Поиск и фильтрация -->
+    <div class="admin-filter-card">
 
-            <div class="row g-3 align-items-end">
+        <div class="admin-filter-header">
 
-                <!-- Поиск -->
-                <div class="col-lg-4">
+            <div class="admin-filter-icon">
+                <i class="fa-solid fa-filter"></i>
+            </div>
 
-                    <label asp-for="Search"
-                           class="form-label">
-                        Поиск
-                    </label>
+            <div>
 
-                    <input asp-for="Search"
-                           class="form-control"
-                           placeholder="Инвентарный номер, серийный номер или модель" />
+                <h4>
+                    Поиск и фильтрация
+                </h4>
 
-                </div>
+                <p>
+                    Найдите оборудование по номеру, модели,
+                    статусу, производителю или категории.
+                </p>
 
+            </div>
 
-                <!-- Статус -->
-                <div class="col-lg-2">
-
-                    <label asp-for="StatusId"
-                           class="form-label">
-                        Статус
-                    </label>
-
-                    <select asp-for="StatusId"
-                            asp-items="Model.EquipmentStatuses"
-                            class="form-select">
-
-                        <option value="">
-                            Все статусы
-                        </option>
-
-                    </select>
-
-                </div>
+        </div>
 
 
-                <!-- Производитель -->
-                <div class="col-lg-2">
+        <div class="admin-filter-body">
 
-                    <label asp-for="ManufacturerId"
-                           class="form-label">
-                        Производитель
-                    </label>
+            <form method="get">
 
-                    <select asp-for="ManufacturerId"
-                            asp-items="Model.Manufacturers"
-                            class="form-select">
+                <div class="row g-3 align-items-end">
 
-                        <option value="">
-                            Все производители
-                        </option>
+                    <!-- Поиск -->
+                    <div class="col-lg-4">
 
-                    </select>
+                        <label asp-for="Search"
+                               class="admin-form-label">
+                            Поиск
+                        </label>
 
-                </div>
+                        <input asp-for="Search"
+                               class="admin-form-control"
+                               placeholder="Инвентарный номер, серийный номер или модель" />
 
-
-                <!-- Категория -->
-                <div class="col-lg-2">
-
-                    <label asp-for="CategoryId"
-                           class="form-label">
-                        Категория
-                    </label>
-
-                    <select asp-for="CategoryId"
-                            asp-items="Model.Categories"
-                            class="form-select">
-
-                        <option value="">
-                            Все категории
-                        </option>
-
-                    </select>
-
-                </div>
+                    </div>
 
 
-                <!-- Кнопки -->
-                <div class="col-lg-2">
+                    <!-- Статус -->
+                    <div class="col-lg-2">
 
-                    <div class="d-flex gap-2">
+                        <label asp-for="StatusId"
+                               class="admin-form-label">
+                            Статус
+                        </label>
 
-                        <button type="submit"
-                                class="btn btn-primary">
+                        <select asp-for="StatusId"
+                                asp-items="Model.EquipmentStatuses"
+                                class="admin-form-control">
 
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                            Найти
+                            <option value="">
+                                Все статусы
+                            </option>
 
-                        </button>
+                        </select>
 
-                        <a asp-page="./Index"
-                           class="btn btn-secondary"
-                           title="Сбросить фильтры">
+                    </div>
 
-                            <i class="fa-solid fa-rotate-left"></i>
 
-                        </a>
+                    <!-- Производитель -->
+                    <div class="col-lg-2">
+
+                        <label asp-for="ManufacturerId"
+                               class="admin-form-label">
+                            Производитель
+                        </label>
+
+                        <select asp-for="ManufacturerId"
+                                asp-items="Model.Manufacturers"
+                                class="admin-form-control">
+
+                            <option value="">
+                                Все производители
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Категория -->
+                    <div class="col-lg-2">
+
+                        <label asp-for="CategoryId"
+                               class="admin-form-label">
+                            Категория
+                        </label>
+
+                        <select asp-for="CategoryId"
+                                asp-items="Model.Categories"
+                                class="admin-form-control">
+
+                            <option value="">
+                                Все категории
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Кнопки -->
+                    <div class="col-lg-2">
+
+                        <div class="admin-filter-actions">
+
+                            <button type="submit"
+                                    class="admin-search-button">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                Найти
+
+                            </button>
+
+                            <a asp-page="./Index"
+                               class="admin-reset-button"
+                               title="Сбросить фильтры">
+
+                                <i class="fa-solid fa-rotate-left"></i>
+
+                            </a>
+
+                        </div>
 
                     </div>
 
                 </div>
 
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Ошибка -->
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="admin-message admin-message-error">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            @Model.ErrorMessage
+
+        </div>
+    }
+    else if (!Model.Equipments.Any())
+    {
+        <div class="admin-message admin-message-info">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            Зарегистрированные аппараты отсутствуют.
+
+        </div>
+    }
+    else
+    {
+        <!-- Таблица -->
+        <div class="admin-table-card">
+
+            <div class="table-responsive">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Инвентарный номер</th>
+                            <th>Серийный номер</th>
+                            <th>Модель</th>
+                            <th>Производитель</th>
+                            <th>Категория</th>
+                            <th>Статус</th>
+                            <th>Местонахождение</th>
+                            <th class="text-end">
+                                Действия
+                            </th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                        @foreach (var item in Model.Equipments)
+                        {
+                            var statusClass =
+                            item.EquipmentStatus?.Name switch
+                            {
+                                "В эксплуатации" => "equipment-status-success",
+                                "В ремонте" => "equipment-status-warning",
+                                "Списано" => "equipment-status-secondary",
+                                _ => "equipment-status-default"
+                            };
+
+                            <tr>
+
+                                <td>
+                                    <div class="equipment-number">
+                                        @item.InventoryNumber
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @item.SerialNumber
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        @item.EquipmentModel?.Name
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    @item.EquipmentModel?.ManufacturerEntity?.Name
+                                </td>
+
+                                <td>
+                                    @item.EquipmentModel?.Category?.Name
+                                </td>
+
+                                <td>
+
+                                    <span class="equipment-status @statusClass">
+                                        @item.EquipmentStatus?.Name
+                                    </span>
+
+                                </td>
+
+                                <td>
+                                    @(item.Location ?? "Не указано")
+                                </td>
+
+
+                                <td>
+
+                                    <div class="admin-table-actions">
+
+                                        <a asp-page="./Edit"
+                                           asp-route-id="@item.Id"
+                                           class="admin-table-action admin-table-action-edit"
+                                           title="Изменить">
+
+                                            <i class="fa-solid fa-pen-to-square"></i>
+
+                                        </a>
+
+                                        <a asp-page="./Details"
+                                           asp-route-id="@item.Id"
+                                           class="admin-table-action admin-table-action-details"
+                                           title="Подробнее">
+
+                                            <i class="fa-solid fa-eye"></i>
+
+                                        </a>
+
+                                        <a asp-page="./Delete"
+                                           asp-route-id="@item.Id"
+                                           class="admin-table-action admin-table-action-delete"
+                                           title="Удалить">
+
+                                            <i class="fa-regular fa-trash-can"></i>
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
             </div>
 
-        </form>
+        </div>
 
-    </div>
+
+        <!-- Пагинация -->
+        <div class="admin-pagination">
+
+            <pager admin="true"
+                   current-page="@Model.CurrentPage"
+                   total-pages="@Model.TotalPages"
+                   search="@Model.Search"
+                   status-id="@Model.StatusId"
+                   manufacturer-id="@Model.ManufacturerId"
+                   category-id="@Model.CategoryId">
+            </pager>
+
+        </div>
+    }
 
 </div>
-
-<p>
-    <a asp-page="./Create" class="btn btn-primary">
-        <i class="fa-solid fa-plus"></i>
-        Добавить аппарат
-    </a>
-</p>
-
-@if (!string.IsNullOrEmpty(Model.ErrorMessage))
-{
-    <div class="alert alert-danger">
-        @Model.ErrorMessage
-    </div>
-}
-else if (!Model.Equipments.Any())
-{
-    <div class="alert alert-info">
-        Зарегистрированные аппараты отсутствуют.
-    </div>
-}
-else
-{
-    <table class="table table-striped table-bordered align-middle">
-        <thead>
-            <tr>
-                <th>Инвентарный номер</th>
-                <th>Серийный номер</th>
-                <th>Модель</th>
-                <th>Производитель</th>
-                <th>Категория</th>
-                <th>Статус</th>
-                <th>Местонахождение</th>
-                <th></th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @foreach (var item in Model.Equipments)
-            {
-                <tr>
-                    <td>
-                        <strong>@item.InventoryNumber</strong>
-                    </td>
-
-                    <td>@item.SerialNumber</td>
-
-                    <td>
-                        @item.EquipmentModel?.Name
-                    </td>
-
-                    <td>
-                        @item.EquipmentModel?.ManufacturerEntity?.Name
-                    </td>
-
-                    <td>
-                        @item.EquipmentModel?.Category?.Name
-                    </td>
-
-                    <td>
-                        @item.EquipmentStatus?.Name
-                    </td>
-
-                    <td>
-                        @(item.Location ?? "Не указано")
-                    </td>
-
-                    <td class="text-nowrap">
-                        <a asp-page="./Edit"
-                           asp-route-id="@item.Id"
-                           class="btn btn-success btn-sm">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                            Изменить
-                        </a>
-
-                        <a asp-page="./Details"
-                           asp-route-id="@item.Id"
-                           class="btn btn-info btn-sm">
-                            <i class="fa-solid fa-info"></i>
-                            Подробнее
-                        </a>
-
-                        <a asp-page="./Delete"
-                           asp-route-id="@item.Id"
-                           class="btn btn-danger btn-sm">
-                            <i class="fa-regular fa-trash-can"></i>
-                            Удалить
-                        </a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-
-    <div class="d-flex justify-content-center mt-4">
-
-        <pager admin="true"
-               current-page="@Model.CurrentPage"
-               total-pages="@Model.TotalPages"
-               search="@Model.Search"
-               status-id="@Model.StatusId"
-               manufacturer-id="@Model.ManufacturerId"
-               category-id="@Model.CategoryId">
-        </pager>
-
-    </div>
-}

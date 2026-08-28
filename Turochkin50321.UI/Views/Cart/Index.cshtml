@@ -1,32 +1,156 @@
 ﻿@using Turochkin50321.Domain.Models
 @model Dictionary<int, CartItem>
 
-@if (Model.Count == 0)
-{
-    <h2>Корзина пуста</h2>
+@{
+    ViewData["Title"] = "Корзина";
 }
-else
-{
-    <h2>Ваша корзина:</h2>
 
-    <table class="table">
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td><img src="@item.Value.Item.Image" width="120" /></td>
-                <td>@item.Value.Item.Name</td>
-                <td>@item.Value.Item.Description</td>
-                <td>@item.Value.Qty</td>
-                <td>
-                    <a asp-action="Remove"
-                       asp-controller="Cart"
-                       asp-route-id="@item.Value.Item.Id"
-                       class="btn btn-danger"
-                       title="Удалить из корзины">
-                        <i class="fa-solid fa-trash"></i>
-                    </a>
-                </td>
-            </tr>
-        }
-    </table>
-}
+<div class="cart-page">
+
+    <div class="cart-header">
+
+        <div class="section-kicker">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Корзина
+        </div>
+
+        <h1 class="cart-title">
+            Выбранное оборудование
+        </h1>
+
+        <p class="cart-description">
+            Проверьте состав заявки перед оформлением.
+        </p>
+
+    </div>
+
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="cart-success">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <span>
+                @TempData["SuccessMessage"]
+            </span>
+
+        </div>
+    }
+
+
+    @if (Model.Count == 0)
+    {
+        <div class="cart-empty">
+
+            <div class="cart-empty-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+            <h3>
+                Корзина пуста
+            </h3>
+
+            <p>
+                Добавьте интересующее оборудование из каталога.
+            </p>
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="cart-primary-button">
+
+                <i class="fa-solid fa-list"></i>
+                Перейти в каталог
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="cart-items">
+
+            @foreach (var item in Model)
+            {
+                <div class="cart-item">
+
+                    <div class="cart-item-image">
+
+                        <img src="@item.Value.Item.Image"
+                             alt="@item.Value.Item.Name" />
+
+                    </div>
+
+
+                    <div class="cart-item-content">
+
+                        <h3 class="cart-item-title">
+                            @item.Value.Item.Name
+                        </h3>
+
+                        <p class="cart-item-description">
+                            @item.Value.Item.Description
+                        </p>
+
+                        <div class="cart-item-meta">
+
+                            <span>
+                                <i class="fa-solid fa-cubes"></i>
+                                Количество:
+                                <strong>@item.Value.Qty</strong>
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-bolt"></i>
+                                @item.Value.Item.Power кВт
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="cart-item-actions">
+
+                        <a asp-action="Remove"
+                           asp-controller="Cart"
+                           asp-route-id="@item.Value.Item.Id"
+                           class="cart-remove-button"
+                           title="Удалить из корзины">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+
+        <div class="cart-footer-actions">
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="cart-secondary-button">
+
+                <i class="fa-solid fa-arrow-left"></i>
+                Продолжить выбор
+
+            </a>
+
+            <a asp-controller="Cart"
+               asp-action="Checkout"
+               class="cart-primary-button">
+
+                <i class="fa-solid fa-file-signature"></i>
+                Оформить заявку
+
+            </a>
+
+        </div>
+    }
+
+</div>

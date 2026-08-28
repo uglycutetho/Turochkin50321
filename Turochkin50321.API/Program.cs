@@ -45,6 +45,15 @@ namespace Turochkin50321.API
 
             app.MapControllers();
 
+            using (var scope = app.Services.CreateScope())
+            {
+                var db =
+                    scope.ServiceProvider
+                        .GetRequiredService<AppDbContext>();
+
+                await db.Database.MigrateAsync();
+            }
+
             await DbInitializer.SetupData(app);
 
             app.Run();

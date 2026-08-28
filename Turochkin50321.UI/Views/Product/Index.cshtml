@@ -1,86 +1,164 @@
 ﻿@model ListModel<Turochkin50321.Domain.Entities.EquipmentModel>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Каталог оборудования";
 
     var request = ViewContext.HttpContext.Request;
-    ViewData["returnUrl"] = request.Path + request.QueryString.ToUriComponent();
 
-    var categories = ViewData["categories"] as IEnumerable<Category>;
+    ViewData["returnUrl"] =
+        request.Path +
+        request.QueryString.ToUriComponent();
 
-    string? category = request.Query["category"].ToString();
+    var categories =
+        ViewData["categories"]
+        as IEnumerable<Category>;
 }
 
-<h2>Рентгеновские аппараты</h2>
 
-<!-- ФИЛЬТР КАТЕГОРИЙ -->
-<div class="mb-4">
-    <ul class="nav">
-        <li class="nav-item dropdown">
+<div class="catalog-page">
 
-            <a class="nav-link dropdown-toggle"
-               data-bs-toggle="dropdown"
-               href="#"
-               role="button"
-               aria-expanded="false">
-                @ViewData["currentCategory"]
-            </a>
+    <!-- Заголовок -->
+    <div class="catalog-header">
 
-            <ul class="dropdown-menu">
+        <div>
 
-                <li>
-                    <a class="dropdown-item"
-                       asp-controller="Product"
-                       asp-action="Index"
-                       asp-route-category="">
-                        Все
-                    </a>
-                </li>
+            <div class="section-kicker">
+                <i class="fa-solid fa-x-ray"></i>
+                Каталог
+            </div>
 
-                @if (categories != null)
-                {
-                    foreach (var item in categories)
+            <h1 class="catalog-title">
+                Рентгеновское оборудование
+            </h1>
+
+            <p class="catalog-description">
+                Современное медицинское оборудование
+                для диагностики и визуализации.
+            </p>
+
+        </div>
+
+
+        <!-- Фильтр -->
+        <div class="catalog-filter">
+
+            <div class="catalog-filter-label">
+                Категория
+            </div>
+
+            <div class="dropdown">
+
+                <button class="catalog-filter-button dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-filter"></i>
+
+                    @ViewData["currentCategory"]
+
+                </button>
+
+
+                <ul class="dropdown-menu catalog-filter-menu">
+
+                    <li>
+                        <a class="dropdown-item"
+                           asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="">
+
+                            Все категории
+
+                        </a>
+                    </li>
+
+                    @if (categories != null)
                     {
-                        <li>
-                            <a class="dropdown-item"
-                               asp-controller="Product"
-                               asp-action="Index"
-                               asp-route-category="@item.NormalizedName">
-                                @item.Name
-                            </a>
-                        </li>
+                        foreach (var item in categories)
+                        {
+                            <li>
+
+                                <a class="dropdown-item"
+                                   asp-controller="Product"
+                                   asp-action="Index"
+                                   asp-route-category="@item.NormalizedName">
+
+                                    @item.Name
+
+                                </a>
+
+                            </li>
+                        }
                     }
-                }
 
-            </ul>
+                </ul>
 
-        </li>
-    </ul>
-</div>
+            </div>
 
-<!-- КАРТОЧКИ -->
-<div class="row">
+        </div>
 
-    @if (Model != null)
+    </div>
+
+
+    <!-- Ошибка -->
+    @if (ViewData["Error"] != null)
     {
-        foreach (var item in Model.Items)
-        {
-            <partial name="_ListItemPartial" model="@item" />
-        }
+        <div class="catalog-error">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            @ViewData["Error"]
+
+        </div>
     }
 
-</div>
 
-@if (ViewData["Error"] != null)
-{
-    <h3 class="text-danger">
-        @ViewData["Error"]
-    </h3>
-}
+    <!-- Карточки -->
+    @if (Model != null &&
+        Model.Items.Any())
+    {
+        <div class="row catalog-grid">
 
-<div class="d-flex justify-content-center">
-    <pager current-page="@Model.CurrentPage"
-           total-pages="@Model.TotalPages"
-           category="@Context.Request.RouteValues["category"]">
-    </pager>
+            @foreach (var item in Model.Items)
+            {
+                <partial name="_ListItemPartial"
+                         model="@item" />
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="catalog-empty">
+
+            <div class="catalog-empty-icon">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+
+            <h4>
+                Оборудование не найдено
+            </h4>
+
+            <p>
+                В выбранной категории пока отсутствуют модели.
+            </p>
+
+        </div>
+    }
+
+
+    <!-- Пагинация -->
+    @if (Model != null)
+    {
+        <div class="catalog-pagination">
+
+            <pager current-page="@Model.CurrentPage"
+                   total-pages="@Model.TotalPages"
+                   category="@Context.Request.RouteValues["category"]">
+            </pager>
+
+        </div>
+    }
+
 </div>

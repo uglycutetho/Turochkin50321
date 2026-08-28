@@ -4,85 +4,213 @@
 @{
     ViewData["Title"] = "Карточка оборудования";
 }
-<div class="container py-4">
 
-    <!-- Заголовок -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="equipment-details-page">
+
+
+    <!-- ЗАГОЛОВОК СТРАНИЦЫ -->
+
+    <div class="equipment-details-header">
 
         <div>
-            <h1 class="mb-1">Карточка оборудования</h1>
 
-            <div class="text-muted">
-                @Model.Equipment.InventoryNumber
+            <div class="section-kicker">
+
+                <i class="fa-solid fa-x-ray"></i>
+                Реестр оборудования
+
             </div>
+
+
+            <h1 class="equipment-details-title">
+                Карточка оборудования
+            </h1>
+
+
+            <div class="equipment-details-number">
+
+                <i class="fa-solid fa-barcode me-1"></i>
+
+                @Model.Equipment.InventoryNumber
+
+            </div>
+
         </div>
 
-        <div>
-            <a asp-page="./Edit"
-               asp-route-id="@Model.Equipment.Id"
-               class="btn btn-primary">
 
-                <i class="fa-solid fa-pen-to-square"></i>
-                Редактировать
-            </a>
+        <div class="equipment-details-actions">
 
             <a asp-page="./Index"
-               class="btn btn-secondary ms-2">
+               class="cart-secondary-button">
 
                 <i class="fa-solid fa-arrow-left"></i>
                 Назад к реестру
+
             </a>
+
+
+            <a asp-page="./Edit"
+               asp-route-id="@Model.Equipment.Id"
+               class="cart-primary-button">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+                Редактировать
+
+            </a>
+
         </div>
 
     </div>
 
 
-    <!-- Верхняя часть карточки -->
+
+    <!-- ВЕРХНЯЯ ЧАСТЬ КАРТОЧКИ -->
+
     <div class="row g-4 mb-4">
 
-        <!-- Изображение и модель -->
+
+        <!-- МОДЕЛЬ ОБОРУДОВАНИЯ -->
+
         <div class="col-lg-4">
 
-            <div class="card shadow-sm h-100">
+            <div class="equipment-model-card h-100">
 
-                @if (!string.IsNullOrEmpty(Model.Equipment.EquipmentModel?.Image))
+
+                @if (!string.IsNullOrEmpty(
+                    Model.Equipment.EquipmentModel?.Image))
                 {
-                    <img src="@Model.Equipment.EquipmentModel.Image"
-                         class="card-img-top"
-                         style="max-height:320px; object-fit:contain;"
-                         alt="Изображение оборудования" />
+                    <div class="equipment-model-image">
+
+                        <img src="@Model.Equipment.EquipmentModel.Image"
+                             alt="@(
+                                 Model.Equipment.EquipmentModel?.Name
+                                 ?? "Изображение оборудования")" />
+
+                    </div>
+                }
+                else
+                {
+                    <div class="equipment-model-image equipment-model-image-empty">
+
+                        <i class="fa-solid fa-x-ray"></i>
+
+                        <span>
+                            Изображение отсутствует
+                        </span>
+
+                    </div>
                 }
 
-                <div class="card-body">
 
-                    <h4 class="card-title">
+                <div class="equipment-model-body">
+
+
+                    <h3>
                         @(Model.Equipment.EquipmentModel?.Name
-                                                ?? "Модель не указана")
-                    </h4>
+                          ?? "Модель не указана")
+                    </h3>
 
-                    <p class="card-text text-muted">
-                        @Model.Equipment.EquipmentModel?.Description
-                    </p>
 
-                    <hr />
+                    @if (!string.IsNullOrWhiteSpace(
+                        Model.Equipment.EquipmentModel?.Description))
+                    {
+                        <p class="equipment-model-description">
+                            @Model.Equipment.EquipmentModel.Description
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="equipment-model-description">
+                            Описание модели отсутствует.
+                        </p>
+                    }
 
-                    <div class="mb-2">
-                        <strong>Производитель:</strong><br />
-                        @(Model.Equipment.EquipmentModel?
-                                                .ManufacturerEntity?.Name
-                                                ?? "Не указан")
-                    </div>
 
-                    <div class="mb-2">
-                        <strong>Категория:</strong><br />
-                        @(Model.Equipment.EquipmentModel?
-                                                .Category?.Name
-                                                ?? "Не указана")
-                    </div>
+                    <div class="equipment-model-specs">
 
-                    <div>
-                        <strong>Мощность:</strong><br />
-                        @Model.Equipment.EquipmentModel?.Power кВт
+
+                        <!-- Производитель -->
+
+                        <div class="equipment-model-spec">
+
+                            <span class="equipment-model-spec-icon">
+
+                                <i class="fa-solid fa-industry"></i>
+
+                            </span>
+
+
+                            <div>
+
+                                <span class="equipment-model-spec-label">
+                                    Производитель
+                                </span>
+
+                                <strong>
+                                    @(Model.Equipment.EquipmentModel?
+                                        .ManufacturerEntity?.Name
+                                      ?? "Не указан")
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Категория -->
+
+                        <div class="equipment-model-spec">
+
+                            <span class="equipment-model-spec-icon">
+
+                                <i class="fa-solid fa-layer-group"></i>
+
+                            </span>
+
+
+                            <div>
+
+                                <span class="equipment-model-spec-label">
+                                    Категория
+                                </span>
+
+                                <strong>
+                                    @(Model.Equipment.EquipmentModel?
+                                        .Category?.Name
+                                      ?? "Не указана")
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Мощность -->
+
+                        <div class="equipment-model-spec">
+
+                            <span class="equipment-model-spec-icon">
+
+                                <i class="fa-solid fa-bolt"></i>
+
+                            </span>
+
+
+                            <div>
+
+                                <span class="equipment-model-spec-label">
+                                    Мощность
+                                </span>
+
+                                <strong>
+                                    @Model.Equipment.EquipmentModel?.Power кВт
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
                     </div>
 
                 </div>
@@ -92,104 +220,216 @@
         </div>
 
 
-        <!-- Основная информация -->
+
+        <!-- ПРАВАЯ ЧАСТЬ -->
+
         <div class="col-lg-8">
 
-            <div class="card shadow-sm mb-4">
 
-                <div class="card-header">
-                    <h5 class="mb-0">
-                        Основные сведения
-                    </h5>
+            <!-- ОСНОВНЫЕ СВЕДЕНИЯ -->
+
+            <div class="equipment-info-card mb-4">
+
+
+                <div class="equipment-info-header">
+
+                    <div class="equipment-info-icon">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h4>
+                            Основные сведения
+                        </h4>
+
+                        <p>
+                            Регистрационные и эксплуатационные данные
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div class="card-body">
 
-                    <div class="row">
 
-                        <div class="col-md-6 mb-3">
-                            <div class="text-muted">
-                                Инвентарный номер
+                <div class="equipment-info-body">
+
+                    <div class="equipment-info-grid">
+
+
+                        <!-- Инвентарный номер -->
+
+                        <div class="equipment-info-item">
+
+                            <div class="equipment-info-label">
+
+                                <i class="fa-solid fa-hashtag"></i>
+
+                                <span>
+                                    Инвентарный номер
+                                </span>
+
                             </div>
 
                             <strong>
                                 @Model.Equipment.InventoryNumber
                             </strong>
+
                         </div>
 
 
-                        <div class="col-md-6 mb-3">
-                            <div class="text-muted">
-                                Серийный номер
+                        <!-- Серийный номер -->
+
+                        <div class="equipment-info-item">
+
+                            <div class="equipment-info-label">
+
+                                <i class="fa-solid fa-barcode"></i>
+
+                                <span>
+                                    Серийный номер
+                                </span>
+
                             </div>
 
                             <strong>
                                 @Model.Equipment.SerialNumber
                             </strong>
+
                         </div>
 
 
-                        <div class="col-md-6 mb-3">
-                            <div class="text-muted">
-                                Текущий статус
+                        <!-- Статус -->
+
+                        <div class="equipment-info-item">
+
+                            <div class="equipment-info-label">
+
+                                <i class="fa-solid fa-circle-dot"></i>
+
+                                <span>
+                                    Текущий статус
+                                </span>
+
                             </div>
+
 
                             @if (Model.Equipment.EquipmentStatus != null)
                             {
-                                var isDecommissioned =
-                                Model.Equipment.EquipmentStatus.Name == "Списано";
+                                var statusClass =
+                                Model.Equipment.EquipmentStatus.Name switch
+                                {
+                                    "В эксплуатации" =>
+                                                            "equipment-status-success",
 
-                                <span class="badge @(isDecommissioned
-                                                                          ? "bg-primary"
-                                                                          : "bg-success") fs-6">
+                                    "В ремонте" =>
+                                                            "equipment-status-warning",
 
-                                @Model.Equipment.EquipmentStatus.Name
-                            </span>
-                                                        }
+                                    "Списано" =>
+                                                            "equipment-status-secondary",
+
+                                    _ =>
+                                                            "equipment-status-default"
+                                };
+
+
+                                <div class="mt-1">
+
+                                    <span class="equipment-status @statusClass">
+
+                                        @Model.Equipment.EquipmentStatus.Name
+
+                                    </span>
+
+                                </div>
+                            }
                             else
                             {
-                                <span class="badge bg-secondary fs-6">
-                                    Не указан
-                                </span>
+                                <div class="mt-1">
+
+                                    <span class="equipment-status equipment-status-default">
+
+                                        Не указан
+
+                                    </span>
+
+                                </div>
                             }
+
                         </div>
 
 
-                        <div class="col-md-6 mb-3">
-                            <div class="text-muted">
-                                Местонахождение
+                        <!-- Местонахождение -->
+
+                        <div class="equipment-info-item">
+
+                            <div class="equipment-info-label">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                <span>
+                                    Местонахождение
+                                </span>
+
                             </div>
 
                             <strong>
-                                @(Model.Equipment.Location ?? "Не указано")
+                                @(Model.Equipment.Location
+                                  ?? "Не указано")
                             </strong>
+
                         </div>
 
 
-                        <div class="col-md-6 mb-3">
-                            <div class="text-muted">
-                                Дата поставки
+                        <!-- Дата поставки -->
+
+                        <div class="equipment-info-item">
+
+                            <div class="equipment-info-label">
+
+                                <i class="fa-solid fa-truck"></i>
+
+                                <span>
+                                    Дата поставки
+                                </span>
+
                             </div>
 
                             <strong>
-                                @(Model.Equipment.DeliveryDate?
-                                                                .ToString("dd.MM.yyyy")
-                                                                ?? "Не указана")
+
+                                @(Model.Equipment.DeliveryDate?.ToString("dd.MM.yyyy") ?? "Не указана")
+
                             </strong>
+
                         </div>
 
 
-                        <div class="col-md-6 mb-3">
-                            <div class="text-muted">
-                                Дата ввода в эксплуатацию
+                        <!-- Дата ввода -->
+
+                        <div class="equipment-info-item">
+
+                            <div class="equipment-info-label">
+
+                                <i class="fa-solid fa-calendar-check"></i>
+
+                                <span>
+                                    Дата ввода в эксплуатацию
+                                </span>
+
                             </div>
 
                             <strong>
-                                @(Model.Equipment.CommissioningDate?
-                                                                .ToString("dd.MM.yyyy")
-                                                                ?? "Не введено в эксплуатацию")
+
+                                @(Model.Equipment.CommissioningDate?.ToString("dd.MM.yyyy") ?? "Не введено в эксплуатацию")
+
                             </strong>
+
                         </div>
+
 
                     </div>
 
@@ -198,33 +438,64 @@
             </div>
 
 
-            <!-- Примечания -->
-            <div class="card shadow-sm">
 
-                <div class="card-header">
-                    <h5 class="mb-0">
-                        Дополнительная информация
-                    </h5>
+            <!-- ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ -->
+
+            <div class="equipment-info-card">
+
+
+                <div class="equipment-info-header">
+
+                    <div class="equipment-info-icon">
+
+                        <i class="fa-solid fa-note-sticky"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h4>
+                            Дополнительная информация
+                        </h4>
+
+                        <p>
+                            Примечания к зарегистрированному экземпляру
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div class="card-body">
 
-                    @if (!string.IsNullOrWhiteSpace(Model.Equipment.Notes))
+                <div class="equipment-info-body">
+
+                    @if (!string.IsNullOrWhiteSpace(
+                        Model.Equipment.Notes))
                     {
-                        <p class="mb-0">
+                        <p class="equipment-notes mb-0">
+
                             @Model.Equipment.Notes
+
                         </p>
                     }
                     else
                     {
-                        <span class="text-muted">
-                            Дополнительная информация отсутствует.
-                        </span>
+                        <div class="equipment-empty-info">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <span>
+                                Дополнительная информация отсутствует.
+                            </span>
+
+                        </div>
                     }
 
                 </div>
 
             </div>
+
 
         </div>
 
@@ -626,9 +897,7 @@
 
                                                         <div>
                                                             <strong>
-                                                                @maintenance.NextMaintenanceDate
-                                                                .Value
-                                                                .ToString("dd.MM.yyyy")
+                                                                @maintenance.NextMaintenanceDate.Value.ToString("dd.MM.yyyy")
                                                             </strong>
                                                         </div>
 

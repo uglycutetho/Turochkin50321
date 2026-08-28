@@ -1,47 +1,123 @@
-﻿@if(User.Identity.IsAuthenticated)
-{
-@await Component.InvokeAsync("Cart")
+﻿@* АВТОРИЗОВАННЫЙ ПОЛЬЗОВАТЕЛЬ *@
 
-<div class="dropdown ms-4 nav-color">
-	<button class="btn btn-secondary dropdown-toggle"
-			type="button" id="dropdownMenuButton"
-			data-bs-toggle="dropdown"
-			aria-expanded="false">
-			@User.Identity.Name
-			<img img-action="GetAvatar"
-				 img-controller="Image"
-				 width="30"
-				 class="rounded nav-color ms-2" />
-	</button>
-	<ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-		<li>
-			<span class="dropdown-item-text">
-					<img img-action="GetAvatar"
-						 img-controller="Image"
-						 width="50"
-						 class="rounded" />
-				@User.Identity.Name
-			</span>
-		</li>
-		<li><hr class="dropdown-divider"></li>
-		<li>
-				<form id="logoutForm" class="form-inline"
-					  asp-area="Identity"
-					  asp-page="/Account/Logout"
-					  asp-route-returnurl="/">
-					<button id="logout" type="submit" class="nav-link btn btn-link text-dark">
-						Logout
-					</button>
-				</form>
-		</li>
-	</ul>
-	</div>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="header-user-area">
+
+        @* Корзина только для обычного пользователя *@
+        @if (!User.IsInRole("admin"))
+        {
+            <div class="header-cart">
+                @await Component.InvokeAsync("Cart")
+            </div>
+        }
+
+
+    @* Профиль пользователя *@
+    <div class="dropdown">
+
+        <button class="header-profile"
+                type="button"
+                id="profileDropdown"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+
+            <span class="header-profile-avatar">
+                <i class="fa-solid fa-user"></i>
+            </span>
+
+            <span class="header-profile-info">
+
+                <span class="header-profile-name">
+                    @User.Identity.Name
+                </span>
+
+                <span class="header-profile-role">
+                    @(User.IsInRole("admin")
+                                        ? "Администратор"
+                                        : "Пользователь")
+                                                     </span>
+
+            </span>
+
+            <i class="fa-solid fa-chevron-down header-profile-arrow"></i>
+
+        </button>
+
+
+        <ul class="dropdown-menu dropdown-menu-end profile-dropdown"
+            aria-labelledby="profileDropdown">
+
+            <li class="profile-dropdown-header">
+
+                <div class="profile-dropdown-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <div class="fw-semibold">
+                        @User.Identity.Name
+                    </div>
+
+                    <div class="small text-muted">
+                        @(User.IsInRole("admin")
+                                                ? "Администратор"
+                                                : "Пользователь")
+                    </div>
+                </div>
+
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider" />
+                </li>
+
+                <li>
+                    <form id="logoutForm"
+                          asp-area="Identity"
+                          asp-page="/Account/Logout"
+                          asp-route-returnurl="/">
+
+                        <button id="logout"
+                                type="submit"
+                                class="dropdown-item profile-logout">
+
+                            <i class="fa-solid fa-right-from-bracket me-2"></i>
+                            Выйти
+
+                        </button>
+
+                    </form>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
 }
+
+@* ГОСТЬ *@
 else
 {
-	<div class="navbar-nav ms-auto">
-		<a class="nav-link nav-color" asp-area="Identity" asp-page="/Account/Register">Register</a>
+    <div class="header-auth">
 
-		<a class="nav-link nav-color" asp-area="Identity" asp-page="/Account/Login">Login</a>
-	</div>
+        <a class="header-login"
+           asp-area="Identity"
+           asp-page="/Account/Login">
+
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Войти</span>
+
+        </a>
+
+        <a class="header-register"
+           asp-area="Identity"
+           asp-page="/Account/Register">
+
+            Регистрация
+
+        </a>
+
+    </div>
 }

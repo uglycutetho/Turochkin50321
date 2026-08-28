@@ -5,192 +5,271 @@
     ViewData["Title"] = "Добавление оборудования";
 }
 
-<h1>Добавление оборудования</h1>
+<div class="admin-form-page">
 
-<h4>Регистрация нового экземпляра оборудования</h4>
-<hr />
+    <div class="admin-form-header">
 
-<div class="row">
-    <div class="col-md-6">
+        <div class="section-kicker">
+            <i class="fa-solid fa-plus"></i>
+            Реестр оборудования
+        </div>
 
-        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
-        {
-            <div class="alert alert-danger">
-                @Model.ErrorMessage
-            </div>
-        }
+        <h1 class="admin-form-title">
+            Добавление оборудования
+        </h1>
 
-        <form method="post">
-
-            <div asp-validation-summary="ModelOnly"
-                 class="text-danger mb-3">
-            </div>
-
-            <!-- Модель оборудования -->
-            <div class="mb-3">
-                <label asp-for="Equipment.EquipmentModelId"
-                       class="form-label">
-                    Модель оборудования
-                </label>
-
-                <select asp-for="Equipment.EquipmentModelId"
-                        asp-items="Model.EquipmentModels"
-                        class="form-select">
-
-                    <option value="">Выберите модель оборудования</option>
-
-                </select>
-
-                <span asp-validation-for="Equipment.EquipmentModelId"
-                      class="text-danger">
-                </span>
-            </div>
-
-            <!-- Серийный номер -->
-            <div class="mb-3">
-                <label asp-for="Equipment.SerialNumber"
-                       class="form-label">
-                    Серийный номер
-                </label>
-
-                <input asp-for="Equipment.SerialNumber"
-                       class="form-control"
-                       placeholder="Например: PH-2026-0002" />
-
-                <span asp-validation-for="Equipment.SerialNumber"
-                      class="text-danger">
-                </span>
-
-                <div class="form-text">
-                    Серийный номер указывается согласно данным производителя.
-                </div>
-            </div>
-
-            <!-- Инвентарный номер -->
-            <div class="mb-3">
-                <label class="form-label">
-                    Инвентарный номер
-                </label>
-
-                <input class="form-control"
-                       value="Будет присвоен автоматически"
-                       disabled />
-
-                <div class="form-text">
-                    Инвентарный номер формируется системой после регистрации оборудования.
-                </div>
-            </div>
-
-            <!-- Статус -->
-            <div class="mb-3">
-                <label asp-for="Equipment.EquipmentStatusId"
-                       class="form-label">
-                    Статус
-                </label>
-
-                <select asp-for="Equipment.EquipmentStatusId"
-                        asp-items="Model.EquipmentStatuses"
-                        class="form-select">
-
-                    <option value="">Выберите статус</option>
-
-                </select>
-
-                <span asp-validation-for="Equipment.EquipmentStatusId"
-                      class="text-danger">
-                </span>
-            </div>
-
-            <!-- Дата поставки -->
-            <div class="mb-3">
-                <label asp-for="Equipment.DeliveryDate"
-                       class="form-label">
-                    Дата поставки
-                </label>
-
-                <input asp-for="Equipment.DeliveryDate"
-                       type="date"
-                       class="form-control" />
-
-                <span asp-validation-for="Equipment.DeliveryDate"
-                      class="text-danger">
-                </span>
-            </div>
-
-            <!-- Дата ввода в эксплуатацию -->
-            <div class="mb-3">
-                <label asp-for="Equipment.CommissioningDate"
-                       class="form-label">
-                    Дата ввода в эксплуатацию
-                </label>
-
-                <input asp-for="Equipment.CommissioningDate"
-                       type="date"
-                       class="form-control" />
-
-                <span asp-validation-for="Equipment.CommissioningDate"
-                      class="text-danger">
-                </span>
-
-                <div class="form-text">
-                    Поле можно оставить пустым, если оборудование ещё не введено в эксплуатацию.
-                </div>
-            </div>
-
-            <!-- Местонахождение -->
-            <div class="mb-3">
-                <label asp-for="Equipment.Location"
-                       class="form-label">
-                    Местонахождение
-                </label>
-
-                <input asp-for="Equipment.Location"
-                       class="form-control"
-                       placeholder="Например: Основной склад" />
-
-                <span asp-validation-for="Equipment.Location"
-                      class="text-danger">
-                </span>
-            </div>
-
-            <!-- Примечание -->
-            <div class="mb-3">
-                <label asp-for="Equipment.Notes"
-                       class="form-label">
-                    Примечание
-                </label>
-
-                <textarea asp-for="Equipment.Notes"
-                          class="form-control"
-                          rows="4"
-                          placeholder="Дополнительная информация об оборудовании"></textarea>
-
-                <span asp-validation-for="Equipment.Notes"
-                      class="text-danger">
-                </span>
-            </div>
-
-            <!-- Кнопки -->
-            <div class="mt-4 mb-5 pb-3">
-                <button type="submit"
-                        class="btn btn-primary">
-                    <i class="fa-solid fa-plus"></i>
-                    Добавить оборудование
-                </button>
-
-                <a asp-page="./Index"
-                   class="btn btn-secondary ms-2">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    Назад к списку
-                </a>
-            </div>
-
-        </form>
+        <p class="admin-form-description">
+            Регистрация нового экземпляра медицинского
+            рентгеновского оборудования.
+        </p>
 
     </div>
+
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="admin-message admin-message-error mb-4">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            @Model.ErrorMessage
+
+        </div>
+    }
+
+
+    <div class="admin-form-card">
+
+        <div class="admin-form-card-header">
+
+            <div class="admin-form-card-icon">
+                <i class="fa-solid fa-x-ray"></i>
+            </div>
+
+            <div>
+
+                <h4>
+                    Данные оборудования
+                </h4>
+
+                <p>
+                    Заполните основные сведения о новом экземпляре.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-form-card-body">
+
+            <form method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="admin-form-validation">
+                </div>
+
+
+                <div class="admin-form-grid">
+
+                    <!-- Модель -->
+                    <div class="admin-form-field">
+
+                        <label asp-for="Equipment.EquipmentModelId">
+                            Модель оборудования
+                        </label>
+
+                        <select asp-for="Equipment.EquipmentModelId"
+                                asp-items="Model.EquipmentModels"
+                                class="admin-form-input">
+
+                            <option value="">
+                                Выберите модель оборудования
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="Equipment.EquipmentModelId"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Серийный номер -->
+                    <div class="admin-form-field">
+
+                        <label asp-for="Equipment.SerialNumber">
+                            Серийный номер
+                        </label>
+
+                        <input asp-for="Equipment.SerialNumber"
+                               class="admin-form-input"
+                               placeholder="Например: PH-2026-0002" />
+
+                        <span asp-validation-for="Equipment.SerialNumber"
+                              class="text-danger">
+                        </span>
+
+                        <div class="admin-form-hint">
+                            Серийный номер указывается согласно данным производителя.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Инвентарный номер -->
+                    <div class="admin-form-field">
+
+                        <label>
+                            Инвентарный номер
+                        </label>
+
+                        <input class="admin-form-input admin-form-disabled"
+                               value="Будет присвоен автоматически"
+                               disabled />
+
+                        <div class="admin-form-hint">
+                            Номер формируется системой после регистрации оборудования.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Статус -->
+                    <div class="admin-form-field">
+
+                        <label asp-for="Equipment.EquipmentStatusId">
+                            Статус
+                        </label>
+
+                        <select asp-for="Equipment.EquipmentStatusId"
+                                asp-items="Model.EquipmentStatuses"
+                                class="admin-form-input">
+
+                            <option value="">
+                                Выберите статус
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="Equipment.EquipmentStatusId"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Дата поставки -->
+                    <div class="admin-form-field">
+
+                        <label asp-for="Equipment.DeliveryDate">
+                            Дата поставки
+                        </label>
+
+                        <input asp-for="Equipment.DeliveryDate"
+                               type="date"
+                               class="admin-form-input" />
+
+                        <span asp-validation-for="Equipment.DeliveryDate"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Дата ввода -->
+                    <div class="admin-form-field">
+
+                        <label asp-for="Equipment.CommissioningDate">
+                            Дата ввода в эксплуатацию
+                        </label>
+
+                        <input asp-for="Equipment.CommissioningDate"
+                               type="date"
+                               class="admin-form-input" />
+
+                        <span asp-validation-for="Equipment.CommissioningDate"
+                              class="text-danger">
+                        </span>
+
+                        <div class="admin-form-hint">
+                            Поле можно оставить пустым, если оборудование ещё не введено в эксплуатацию.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Местонахождение -->
+                    <div class="admin-form-field admin-form-field-full">
+
+                        <label asp-for="Equipment.Location">
+                            Местонахождение
+                        </label>
+
+                        <input asp-for="Equipment.Location"
+                               class="admin-form-input"
+                               placeholder="Например: Основной склад" />
+
+                        <span asp-validation-for="Equipment.Location"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Примечание -->
+                    <div class="admin-form-field admin-form-field-full">
+
+                        <label asp-for="Equipment.Notes">
+                            Примечание
+                        </label>
+
+                        <textarea asp-for="Equipment.Notes"
+                                  class="admin-form-input admin-form-textarea"
+                                  rows="4"
+                                  placeholder="Дополнительная информация об оборудовании">
+                        </textarea>
+
+                        <span asp-validation-for="Equipment.Notes"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-form-actions">
+
+                    <a asp-page="./Index"
+                       class="cart-secondary-button">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Назад к реестру
+
+                    </a>
+
+                    <button type="submit"
+                            class="cart-primary-button">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Добавить оборудование
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
-@section Scripts {
+@section Scripts
+{
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }

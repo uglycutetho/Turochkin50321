@@ -1,0 +1,302 @@
+﻿@model Turochkin50321.UI.Models.EquipmentRequestViewModel
+
+@{
+    ViewData["Title"] = "Оформление заявки";
+}
+
+<div class="checkout-page">
+
+    <div class="checkout-header">
+
+        <div class="section-kicker">
+            <i class="fa-solid fa-file-signature"></i>
+            Заявка
+        </div>
+
+        <h1 class="checkout-title">
+            Оформление заявки
+        </h1>
+
+        <p class="checkout-description">
+            Укажите контактные данные и проверьте выбранное оборудование.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Контактные данные -->
+        <div class="col-lg-7">
+
+            <div class="checkout-card">
+
+                <div class="checkout-card-header">
+
+                    <div class="checkout-card-icon">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Контактные данные
+                        </h4>
+
+                        <p>
+                            Информация для обратной связи
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="checkout-card-body">
+
+                    <form asp-controller="Cart"
+                          asp-action="Checkout"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="checkout-validation">
+                        </div>
+
+
+                        <div class="checkout-field">
+
+                            <label asp-for="Organization">
+                                Организация
+                            </label>
+
+                            <input asp-for="Organization"
+                                   class="checkout-control"
+                                   placeholder="Например: ГКБ № 4" />
+
+                            <span asp-validation-for="Organization"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <div class="checkout-field">
+
+                            <label asp-for="ContactPerson">
+                                Контактное лицо
+                            </label>
+
+                            <input asp-for="ContactPerson"
+                                   class="checkout-control"
+                                   placeholder="Иванов Иван Иванович" />
+
+                            <span asp-validation-for="ContactPerson"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <div class="checkout-row">
+
+                            <div class="checkout-field">
+
+                                <label asp-for="Phone">
+                                    Телефон
+                                </label>
+
+                                <input asp-for="Phone"
+                                       class="checkout-control"
+                                       placeholder="+375 29 123-45-67" />
+
+                                <span asp-validation-for="Phone"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <div class="checkout-field">
+
+                                <label asp-for="Email">
+                                    E-mail
+                                </label>
+
+                                <input asp-for="Email"
+                                       class="checkout-control"
+                                       placeholder="example@mail.com" />
+
+                                <span asp-validation-for="Email"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="checkout-field">
+
+                            <label asp-for="Comment">
+                                Комментарий
+                            </label>
+
+                            <textarea asp-for="Comment"
+                                      class="checkout-control checkout-textarea"
+                                      rows="5"
+                                      placeholder="Дополнительные пожелания или вопросы">
+                            </textarea>
+
+                        </div>
+
+
+                        <div class="checkout-actions">
+
+                            <a asp-controller="Cart"
+                               asp-action="Index"
+                               class="cart-secondary-button">
+
+                                <i class="fa-solid fa-arrow-left"></i>
+                                Назад в корзину
+
+                            </a>
+
+
+                            <button type="submit"
+                                    class="cart-primary-button">
+
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Отправить заявку
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Состав заявки -->
+        <div class="col-lg-5">
+
+            <div class="checkout-card">
+
+                <div class="checkout-card-header">
+
+                    <div class="checkout-card-icon">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Выбранное оборудование
+                        </h4>
+
+                        <p>
+                            Состав текущей заявки
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="checkout-card-body">
+
+                    @if (Model.CartItems.Any())
+                    {
+                        <div class="checkout-equipment-list">
+
+                            @foreach (var item in Model.CartItems.Values)
+                            {
+                                <div class="checkout-equipment-item">
+
+                                    <div class="checkout-equipment-image">
+
+                                        <img src="@item.Item.Image"
+                                             alt="@item.Item.Name" />
+
+                                    </div>
+
+
+                                    <div class="checkout-equipment-info">
+
+                                        <div class="checkout-equipment-name">
+                                            @item.Item.Name
+                                        </div>
+
+                                        <div class="checkout-equipment-qty">
+                                            Количество: @item.Qty
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            }
+
+                        </div>
+
+
+                        <div class="checkout-total">
+
+                            <span>
+                                Всего единиц оборудования
+                            </span>
+
+                            <strong>
+                                @Model.CartItems.Values.Sum(x => x.Qty)
+                            </strong>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="checkout-empty">
+
+                            <div class="checkout-empty-icon">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </div>
+
+                            <h5>
+                                Оборудование не выбрано
+                            </h5>
+
+                            <p>
+                                Вы можете отправить общую заявку.
+                                Опишите необходимое оборудование
+                                или требования в поле «Комментарий».
+                            </p>
+
+                            <a asp-controller="Product"
+                               asp-action="Index"
+                               class="cart-secondary-button">
+
+                                <i class="fa-solid fa-list"></i>
+                                Выбрать оборудование
+
+                            </a>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

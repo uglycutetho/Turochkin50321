@@ -39,7 +39,7 @@ namespace Turochkin50321.Domain.Models
 
         public int Count => CartItems.Sum(x => x.Value.Qty);
 
-        public double TotalCalories =>
+        public double TotalPower =>
             CartItems.Sum(x => x.Value.Item.Power * x.Value.Qty);
     }
 }

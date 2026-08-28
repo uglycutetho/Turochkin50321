@@ -143,23 +143,45 @@ public class XRaysController : ControllerBase
 
     // DELETE: api/XRay/5
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteXRay(int? id)
+    public async Task<IActionResult> DeleteXRay(int id)
     {
-        var xray = await _context.XRays.FindAsync(id);
+        var xray = await _context.XRays
+            .FirstOrDefaultAsync(x => x.Id == id);
+
         if (xray == null)
         {
-            return NotFound();
+            return NotFound(
+                "ћодель оборудовани€ не найдена.");
         }
 
-        _context.XRays.Remove(xray);
-        await _context.SaveChangesAsync();
 
-        return NoContent();
-    }
+        // ѕровер€ем, есть ли зарегистрированные аппараты этой модели
+        var hasRegisteredEquipment =
+            await _context.Equipments
+                .AnyAsync(e => e.EquipmentModelId == id);
 
-    private bool XRayExists(int? id)
-    {
-        return _context.XRays.Any(e => e.Id == id);
+        if (hasRegisteredEquipment)
+        {
+            return Conflict(
+                "Ќевозможно удалить модель оборудовани€, " +
+                "поскольку существуют зарегистрированные аппараты этой модели.");
+        }
+
+
+        try
+        {
+            _context.XRays.Remove(xray);
+
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+        catch (DbUpdateException)
+        {
+            return Conflict(
+                "Ќевозможно удалить модель оборудовани€, " +
+                "поскольку она используетс€ другими объектами системы.");
+        }
     }
 
     [HttpPost("{id}")]
@@ -184,4 +206,13 @@ public class XRaysController : ControllerBase
         await _context.SaveChangesAsync();
         return Ok();
     }
+
+    private bool XRayExists(int? id)
+    {
+        return id.HasValue &&
+               _context.XRays.Any(e => e.Id == id.Value);
+    }
+
 }
+
+
