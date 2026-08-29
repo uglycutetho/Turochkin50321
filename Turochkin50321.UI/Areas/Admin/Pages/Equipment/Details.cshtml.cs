@@ -91,7 +91,6 @@ public class DetailsModel : PageModel
                     m.NextMaintenanceDate.HasValue &&
                     m.NextMaintenanceDate.Value.Date >= DateTime.Today)
                 .OrderBy(m => m.NextMaintenanceDate)
-                .Take(1)
                 .ToList();
         }
 

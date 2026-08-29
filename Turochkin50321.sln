@@ -9,9 +9,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Turochkin50321.Domain", "Tu
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Turochkin50321.API", "Turochkin50321.API\Turochkin50321.API.csproj", "{3E0267A1-D2AA-4DBE-8036-0B05D85D2771}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Turochkin50321.Tests", "Turochkin50321.Tests\Turochkin50321.Tests.csproj", "{630B12D6-A814-4A40-A578-89FCFFE7BFA4}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Turochkin50321.Blazor", "Turochkin50321.Blazor\Turochkin50321.Blazor.csproj", "{0C1D1858-4653-445F-B3DC-BAC63D56D229}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Turochkin50321.Tests", "Turochkin50321.Tests\Turochkin50321.Tests.csproj", "{7A26B502-E95E-4176-CD0F-1D02C3F6F6B2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -31,14 +31,14 @@ Global
 		{3E0267A1-D2AA-4DBE-8036-0B05D85D2771}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3E0267A1-D2AA-4DBE-8036-0B05D85D2771}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3E0267A1-D2AA-4DBE-8036-0B05D85D2771}.Release|Any CPU.Build.0 = Release|Any CPU
-		{630B12D6-A814-4A40-A578-89FCFFE7BFA4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{630B12D6-A814-4A40-A578-89FCFFE7BFA4}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{630B12D6-A814-4A40-A578-89FCFFE7BFA4}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{630B12D6-A814-4A40-A578-89FCFFE7BFA4}.Release|Any CPU.Build.0 = Release|Any CPU
 		{0C1D1858-4653-445F-B3DC-BAC63D56D229}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0C1D1858-4653-445F-B3DC-BAC63D56D229}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0C1D1858-4653-445F-B3DC-BAC63D56D229}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0C1D1858-4653-445F-B3DC-BAC63D56D229}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A26B502-E95E-4176-CD0F-1D02C3F6F6B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A26B502-E95E-4176-CD0F-1D02C3F6F6B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A26B502-E95E-4176-CD0F-1D02C3F6F6B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A26B502-E95E-4176-CD0F-1D02C3F6F6B2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

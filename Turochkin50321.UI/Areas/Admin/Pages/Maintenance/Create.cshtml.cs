@@ -30,7 +30,7 @@ public class CreateModel : PageModel
 
     public string? ErrorMessage { get; set; }
 
-    public async Task<IActionResult> OnGetAsync(int? equipmentId)
+    public async Task<IActionResult> OnGetAsync(int? equipmentId, string? maintenanceType)
     {
         if (equipmentId == null)
         {
@@ -58,6 +58,11 @@ public class CreateModel : PageModel
 
         MaintenanceRecord.EquipmentId = equipmentId.Value;
         MaintenanceRecord.MaintenanceDate = DateTime.Today;
+
+        if (!string.IsNullOrWhiteSpace(maintenanceType))
+        {
+            MaintenanceRecord.MaintenanceType = maintenanceType;
+        }
 
         LoadSelectLists();
 

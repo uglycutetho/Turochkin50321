@@ -893,19 +893,36 @@
 
                                                     </div>
 
-                                                    <div class="text-end ms-3">
+                                            <div class="text-end ms-3">
 
-                                                        <div>
-                                                            <strong>
-                                                                @maintenance.NextMaintenanceDate.Value.ToString("dd.MM.yyyy")
-                                                            </strong>
-                                                        </div>
+                                                <div>
+                                                    <strong>
+                                                        @maintenance.NextMaintenanceDate.Value.ToString("dd.MM.yyyy")
+                                                    </strong>
+                                                </div>
 
-                                                        <span class="badge bg-primary mt-1">
-                                                            Через @daysLeft дн.
-                                                        </span>
+                                                <span class="badge bg-primary mt-1">
+                                                    Через @daysLeft дн.
+                                                </span>
+
+                                                @if (Model.Equipment.EquipmentStatus?.Name != "Списано")
+                                                {
+                                                    <div class="mt-2">
+
+                                                        <a asp-page="/Maintenance/Create"
+                                                           asp-route-equipmentId="@Model.Equipment.Id"
+                                                           asp-route-maintenanceType="@maintenance.MaintenanceType"
+                                                           class="btn btn-success btn-sm">
+
+                                                            <i class="fa-solid fa-check"></i>
+                                                            Провести ТО
+
+                                                        </a>
 
                                                     </div>
+                                                }
+
+                                            </div>
 
                                                 </div>
 
